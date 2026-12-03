@@ -1,0 +1,1782 @@
+{
+  "levels": [
+    {
+      "id": 1,
+      "name": "พื้นฐานไฟฟ้า",
+      "rank": "Beginner"
+    },
+    {
+      "id": 2,
+      "name": "วิเคราะห์วงจร",
+      "rank": "Foundation"
+    },
+    {
+      "id": 3,
+      "name": "Analog & Digital",
+      "rank": "Intermediate"
+    },
+    {
+      "id": 4,
+      "name": "Embedded & IoT",
+      "rank": "Advanced"
+    },
+    {
+      "id": 5,
+      "name": "Electronic Design & PCB",
+      "rank": "Professional"
+    },
+    {
+      "id": 6,
+      "name": "Power & Industrial",
+      "rank": "Expert track"
+    },
+    {
+      "id": 7,
+      "name": "Engineering Projects",
+      "rank": "Capstone"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "L01",
+      "level": 1,
+      "title": "ความปลอดภัยและวงจรปิด",
+      "theory": "กระแสไหลเมื่อมีเส้นทางปิดและความต่างศักย์ การลัดวงจรคือเส้นทางความต้านทานต่ำผิดปกติ ทำให้แหล่งจ่ายหรือสายร้อน แม้แรงดันต่ำก็มีความเสี่ยงจากกระแสสูง ใช้แหล่งจ่ายแยกจากไฟบ้านและจำกัดกระแส ปิดแหล่งจ่ายก่อนเปลี่ยนวงจร",
+      "example": "แหล่งจ่าย 5 V ต่อ R 1 kΩ มีกระแสประมาณ 5 mA เมื่อสวิตช์ปิด",
+      "tools": "Falstad",
+      "links": [
+        {
+          "name": "Falstad",
+          "url": "https://www.falstad.com/circuit/"
+        }
+      ],
+      "lab": [
+        "สร้างแหล่ง DC 5 V ต่อสวิตช์และ R 1 kΩ แบบอนุกรม",
+        "เปิดและปิดสวิตช์ในโปรแกรม สังเกตกระแส",
+        "บันทึกเหตุผลที่ไม่ทดลองลัดวงจรจริง"
+      ],
+      "questions": [
+        {
+          "prompt": "เมื่อสวิตช์เปิด กระแสอุดมคติเท่าไร (mA)",
+          "answer": 0.0,
+          "unit": "mA",
+          "tolerance": 1e-05,
+          "explanation": "เส้นทางขาดจึงไม่มีกระแส",
+          "type": "number"
+        },
+        {
+          "prompt": "ก่อนเปลี่ยนสายวงจรควรทำอะไร",
+          "options": [
+            "ปิดแหล่งจ่าย",
+            "เพิ่มแรงดัน",
+            "แตะสายเพื่อทดสอบ"
+          ],
+          "answer": 0,
+          "explanation": "ตัดพลังงานก่อนเปลี่ยนการต่อวงจร",
+          "type": "choice"
+        }
+      ]
+    },
+    {
+      "id": "L02",
+      "level": 1,
+      "title": "แรงดัน กระแส ความต้านทาน",
+      "theory": "แรงดัน V คือพลังงานต่อประจุ กระแส I คือประจุต่อเวลา ความต้านทาน R ขัดขวางการไหล สำหรับตัวต้านทานโอห์มมิก V=IR โดย 1 kΩ=1000 Ω และ 1 A=1000 mA",
+      "example": "5 V ผ่าน 1000 Ω ให้ I=0.005 A=5 mA",
+      "tools": "Falstad",
+      "links": [
+        {
+          "name": "Falstad",
+          "url": "https://www.falstad.com/circuit/"
+        }
+      ],
+      "lab": [
+        "ต่อแหล่ง DC 5 V กับ R 1 kΩ",
+        "เปลี่ยน R เป็น 2 kΩ และวัดกระแสจำลอง",
+        "วาดตาราง V,R,I และเปรียบเทียบค่าคำนวณ"
+      ],
+      "questions": [
+        {
+          "prompt": "5 V ผ่าน 500 Ω มีกระแสกี่ mA",
+          "answer": 10.0,
+          "unit": "mA",
+          "tolerance": 0.1,
+          "explanation": "I=5/500=0.01 A",
+          "type": "number"
+        },
+        {
+          "prompt": "เมื่อ V คงที่และ R เพิ่มสองเท่า I เป็นอย่างไร",
+          "options": [
+            "เพิ่มสองเท่า",
+            "ลดครึ่งหนึ่ง",
+            "คงเดิม"
+          ],
+          "answer": 1,
+          "explanation": "I แปรผกผันกับ R",
+          "type": "choice"
+        }
+      ]
+    },
+    {
+      "id": "L03",
+      "level": 1,
+      "title": "กำลังและพลังงาน",
+      "theory": "กำลังไฟฟ้า P=VI สำหรับตัวต้านทาน P=I²R=V²/R พลังงาน E=Pt; Wh และ kWh เป็นหน่วยพลังงาน ไม่ใช่กำลัง เลือกพิกัดกำลังของอุปกรณ์ให้มีเผื่อและพิจารณาอุณหภูมิ",
+      "example": "5 V ที่ R 1 kΩ ใช้ 25 mW เป็นเวลา 2 h ได้ 0.05 Wh",
+      "tools": "Falstad + calculator",
+      "links": [
+        {
+          "name": "Falstad",
+          "url": "https://www.falstad.com/circuit/"
+        }
+      ],
+      "lab": [
+        "คำนวณกำลังที่ R 1 kΩ เมื่อ V=3 และ 5 V",
+        "เปรียบเทียบกำลังที่แสดงใน simulator",
+        "บันทึกว่าการเพิ่ม V สองเท่าทำให้ P เปลี่ยนเท่าใด"
+      ],
+      "questions": [
+        {
+          "prompt": "5 V ที่ 100 Ω ใช้กำลังเท่าไร (W)",
+          "answer": 0.25,
+          "unit": "W",
+          "tolerance": 0.0025,
+          "explanation": "P=25/100=0.25 W",
+          "type": "number"
+        },
+        {
+          "prompt": "หน่วย kWh คืออะไร",
+          "options": [
+            "กระแส",
+            "พลังงาน",
+            "ความต้านทาน"
+          ],
+          "answer": 1,
+          "explanation": "กำลังคูณเวลาเป็นพลังงาน",
+          "type": "choice"
+        }
+      ]
+    },
+    {
+      "id": "L04",
+      "level": 1,
+      "title": "Multimeter และการวัด",
+      "theory": "โวลต์มิเตอร์ต่อขนานกับจุดที่วัด แอมมิเตอร์ต่ออนุกรมและต้องเลือกช่อง/ฟิวส์ถูกต้อง โอห์มมิเตอร์ใช้กับวงจรที่ไม่มีพลังงานและคายประจุแล้ว ห้ามต่อโหมดกระแสคร่อมแหล่งจ่าย",
+      "example": "วัดแรงดันคร่อม R 1 kΩ ที่ต่อกับ 5 V ได้ใกล้ 5 V",
+      "tools": "Falstad / multimeter แบบแรงดันต่ำ",
+      "links": [
+        {
+          "name": "Falstad",
+          "url": "https://www.falstad.com/circuit/"
+        }
+      ],
+      "lab": [
+        "วัดแรงดันคร่อม R ใน simulator",
+        "แทรก ammeter ในสายอนุกรมของวงจรจำลอง",
+        "วาดตำแหน่งมิเตอร์ทั้งสองและอธิบายข้อห้าม"
+      ],
+      "questions": [
+        {
+          "prompt": "R 2 kΩ ต่อ 4 V ควรวัดได้กี่ mA",
+          "answer": 2.0,
+          "unit": "mA",
+          "tolerance": 0.02,
+          "explanation": "I=4/2000=2 mA",
+          "type": "number"
+        },
+        {
+          "prompt": "วัดความต้านทานจริงเมื่อใด",
+          "options": [
+            "ขณะจ่ายไฟ",
+            "เมื่อตัดไฟและคายประจุแล้ว",
+            "ขณะลัดวงจรแหล่งจ่าย"
+          ],
+          "answer": 1,
+          "explanation": "มิเตอร์จ่ายสัญญาณทดสอบเอง",
+          "type": "choice"
+        }
+      ]
+    },
+    {
+      "id": "L05",
+      "level": 1,
+      "title": "ตัวต้านทาน LED และ Breadboard",
+      "theory": "LED เป็นไดโอดมีขั้ว ต้องจำกัดกระแส R=(Vs−Vf)/I โดย Vf ขึ้นกับชนิดและกระแส Breadboard เชื่อมรูเป็นกลุ่มภายใน ต้องตรวจการแบ่งรางไฟก่อนต่อ",
+      "example": "LED Vf 2 V ที่แหล่ง 5 V และ R 330 Ω มีกระแสประมาณ 9.1 mA",
+      "tools": "Falstad / breadboard 5 V",
+      "links": [
+        {
+          "name": "Falstad",
+          "url": "https://www.falstad.com/circuit/"
+        }
+      ],
+      "lab": [
+        "จำลอง LED และ R 330 Ω อนุกรมกับ 5 V",
+        "เปลี่ยน R เป็น 1 kΩ สังเกตกระแส",
+        "วาดแผนผัง breadboard ก่อนพิจารณาต่อจริง"
+      ],
+      "questions": [
+        {
+          "prompt": "ต้องการ 5 mA ที่ Vs 5 V และ Vf 2 V ใช้ R อุดมคติเท่าไร (Ω)",
+          "answer": 600.0,
+          "unit": "Ω",
+          "tolerance": 6.0,
+          "explanation": "R=3/0.005=600 Ω",
+          "type": "number"
+        },
+        {
+          "prompt": "เหตุใด LED ต้องมีตัวจำกัดกระแส",
+          "options": [
+            "ป้องกันกระแสเกิน",
+            "ทำให้ไม่มีแรงดัน",
+            "เปลี่ยนเป็น AC"
+          ],
+          "answer": 0,
+          "explanation": "LED ไม่ได้จำกัดกระแสเองอย่างปลอดภัย",
+          "type": "choice"
+        }
+      ]
+    },
+    {
+      "id": "L06",
+      "level": 1,
+      "title": "อ่าน Schematic และแก้ปัญหาเบื้องต้น",
+      "theory": "Schematic แสดงการเชื่อมทางไฟฟ้า ไม่ใช่ตำแหน่งจริง จุดที่ใช้ชื่อ net เดียวกันมักเชื่อมกัน GND คือจุดอ้างอิง ไม่ได้แปลว่าเป็นสายดินเสมอ ใช้วิธีคาดการณ์ วัด และแยกสมมติฐาน",
+      "example": "LED ไม่ติดอาจเกิดจากขั้วกลับ เส้นทางขาด หรือไม่มีแรงดัน",
+      "tools": "Falstad",
+      "links": [
+        {
+          "name": "Falstad",
+          "url": "https://www.falstad.com/circuit/"
+        }
+      ],
+      "lab": [
+        "สร้างวงจร LED แบบบทก่อน",
+        "จำลองความผิดพลาดโดยเปิดเส้นทางหนึ่งจุด",
+        "เขียนลำดับตรวจแหล่งจ่าย ขั้ว และความต่อเนื่อง"
+      ],
+      "questions": [
+        {
+          "prompt": "เมื่อวงจรอนุกรมขาด กระแสอุดมคติเท่าไร (mA)",
+          "answer": 0.0,
+          "unit": "mA",
+          "tolerance": 1e-05,
+          "explanation": "ไม่มีเส้นทางปิด",
+          "type": "number"
+        },
+        {
+          "prompt": "GND ใน schematic หมายถึงอะไรเสมอ",
+          "options": [
+            "จุดอ้างอิงของวงจร",
+            "สายดินอาคาร",
+            "ขั้วบวก"
+          ],
+          "answer": 0,
+          "explanation": "อาจไม่เชื่อมกับ earth",
+          "type": "choice"
+        }
+      ]
+    },
+    {
+      "id": "L07",
+      "level": 2,
+      "title": "อนุกรม ขนาน และ Voltage Divider",
+      "theory": "อนุกรมมีกระแสเท่ากัน Rรวม=ผลบวก ขนานมีแรงดันเท่ากัน 1/Rรวม=ผลบวก 1/R สำหรับ divider ที่ไม่มีโหลด Vout=Vin Rล่าง/(Rบน+Rล่าง) โหลดจะเปลี่ยนสัดส่วน",
+      "example": "R 1 kΩ สองตัวแบ่ง 5 V ได้ 2.5 V เมื่อไม่มีโหลด",
+      "tools": "Falstad",
+      "links": [
+        {
+          "name": "Falstad",
+          "url": "https://www.falstad.com/circuit/"
+        }
+      ],
+      "lab": [
+        "สร้าง divider 1 kΩ สองตัวที่ 5 V",
+        "เพิ่มโหลด 1 kΩ ขนานกับ R ล่าง",
+        "เทียบ Vout ก่อนและหลังโหลด"
+      ],
+      "questions": [
+        {
+          "prompt": "R 1 kΩ สองตัวต่อขนาน ได้กี่ Ω",
+          "answer": 500.0,
+          "unit": "Ω",
+          "tolerance": 5.0,
+          "explanation": "Rรวม=1000/2",
+          "type": "number"
+        },
+        {
+          "prompt": "วงจรขนานมีสิ่งใดเท่ากันทุกแขนง",
+          "options": [
+            "กระแส",
+            "แรงดัน",
+            "กำลัง"
+          ],
+          "answer": 1,
+          "explanation": "แขนงอยู่ระหว่างโหนดเดียวกัน",
+          "type": "choice"
+        }
+      ]
+    },
+    {
+      "id": "L08",
+      "level": 2,
+      "title": "Kirchhoff Current Law (KCL)",
+      "theory": "ผลรวมกระแสเชิงพีชคณิตที่โหนดเป็นศูนย์จากการอนุรักษ์ประจุ เลือกเครื่องหมายกระแสเข้าและออกให้สอดคล้องกัน ใช้ KCL เพื่อแก้แรงดันโหนดไม่ทราบค่า",
+      "example": "กระแสเข้า 8 mA ออกสองแขนง 3 mA และ 5 mA",
+      "tools": "Falstad",
+      "links": [
+        {
+          "name": "Falstad",
+          "url": "https://www.falstad.com/circuit/"
+        }
+      ],
+      "lab": [
+        "สร้าง R 1 kΩ และ 2 kΩ ขนานที่ 5 V",
+        "วัดกระแสแหล่งจ่ายและแขนง",
+        "ตรวจผลรวมกระแสและบันทึกความคลาดเคลื่อน"
+      ],
+      "questions": [
+        {
+          "prompt": "กระแสเข้า 12 mA ออกแขนงแรก 7 mA แขนงที่สองกี่ mA",
+          "answer": 5.0,
+          "unit": "mA",
+          "tolerance": 0.05,
+          "explanation": "12−7=5",
+          "type": "number"
+        },
+        {
+          "prompt": "KCL ใช้กับอะไร",
+          "options": [
+            "โหนด",
+            "ความถี่เท่านั้น",
+            "พิกัดกำลังเท่านั้น"
+          ],
+          "answer": 0,
+          "explanation": "ใช้สมดุลกระแสที่โหนด",
+          "type": "choice"
+        }
+      ]
+    },
+    {
+      "id": "L09",
+      "level": 2,
+      "title": "Kirchhoff Voltage Law (KVL)",
+      "theory": "ผลรวมแรงดันรอบลูปของวงจร lumped ที่ไม่มีฟลักซ์ภายนอกเปลี่ยนแปลงเป็นศูนย์ กำหนดทิศเดินลูปและขั้วให้คงที่ วิเคราะห์หลายลูปด้วยสมการพร้อมกัน",
+      "example": "แหล่ง 5 V และแรงดันตก 2 V กับ 3 V ทำให้ 5−2−3=0",
+      "tools": "Falstad",
+      "links": [
+        {
+          "name": "Falstad",
+          "url": "https://www.falstad.com/circuit/"
+        }
+      ],
+      "lab": [
+        "ต่อ R 1 kΩ และ 4 kΩ อนุกรมที่ 5 V",
+        "วัดแรงดันตกแต่ละตัว",
+        "ตรวจสมการลูปตามทิศที่กำหนด"
+      ],
+      "questions": [
+        {
+          "prompt": "แหล่ง 10 V แรงดันตกตัวแรก 4 V ตัวที่สองกี่ V",
+          "answer": 6.0,
+          "unit": "V",
+          "tolerance": 0.06,
+          "explanation": "10−4=6",
+          "type": "number"
+        },
+        {
+          "prompt": "ผลรวมแรงดันรอบลูปอุดมคติเท่าไร",
+          "options": [
+            "0",
+            "เท่ากับกระแส",
+            "ขึ้นกับหน่วย Ω"
+          ],
+          "answer": 0,
+          "explanation": "ผลรวมเชิงเครื่องหมายเป็นศูนย์",
+          "type": "choice"
+        }
+      ]
+    },
+    {
+      "id": "L10",
+      "level": 2,
+      "title": "Thevenin และ Norton",
+      "theory": "วงจรเชิงเส้นสองขั้วแทนได้ด้วย Vth อนุกรม Rth หรือ In ขนาน Rth โดย In=Vth/Rth หา Vth จากแรงดันวงจรเปิด และ Rth จากการปิดแหล่งอิสระอย่างถูกต้องในแบบจำลอง",
+      "example": "divider 5 V กับ R 1 kΩ สองตัว มี Vth=2.5 V และ Rth=500 Ω",
+      "tools": "Falstad",
+      "links": [
+        {
+          "name": "Falstad",
+          "url": "https://www.falstad.com/circuit/"
+        }
+      ],
+      "lab": [
+        "สร้าง divider 5 V แบบไม่มีโหลด",
+        "สร้างวงจรเทียบเท่า Vth 2.5 V และ Rth 500 Ω",
+        "ต่อโหลด 1 kΩ ให้ทั้งสองแล้วเปรียบเทียบ"
+      ],
+      "questions": [
+        {
+          "prompt": "Vth 6 V และ Rth 2 kΩ ให้ In กี่ mA",
+          "answer": 3.0,
+          "unit": "mA",
+          "tolerance": 0.03,
+          "explanation": "6/2000=0.003 A",
+          "type": "number"
+        },
+        {
+          "prompt": "วงจร Thevenin มีองค์ประกอบใด",
+          "options": [
+            "แหล่งแรงดันอนุกรม R",
+            "แหล่งแรงดันขนาน R เท่านั้น",
+            "ตัวเก็บประจุเท่านั้น"
+          ],
+          "answer": 0,
+          "explanation": "แทนด้วย Vth และ Rth อนุกรม",
+          "type": "choice"
+        }
+      ]
+    },
+    {
+      "id": "L11",
+      "level": 2,
+      "title": "Capacitor Inductor และ Transient",
+      "theory": "ตัวเก็บประจุสะสมพลังงานในสนามไฟฟ้า i=C dv/dt ตัวเหนี่ยวนำสะสมในสนามแม่เหล็ก v=L di/dt วงจร RC มี τ=RC และ RL มี τ=L/R หลัง 1τ การเปลี่ยนแบบขั้นมีค่า 63.2% ของระยะสู่สมดุล",
+      "example": "R 10 kΩ กับ C 100 µF ได้ τ=1 s",
+      "tools": "Falstad / LTspice",
+      "links": [
+        {
+          "name": "Falstad",
+          "url": "https://www.falstad.com/circuit/"
+        },
+        {
+          "name": "LTspice",
+          "url": "https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html"
+        }
+      ],
+      "lab": [
+        "จำลอง RC ชาร์จจากแหล่ง 5 V",
+        "วัดเวลาที่ Vc ถึงประมาณ 3.16 V",
+        "เพิ่ม R สองเท่าแล้วบันทึกผล"
+      ],
+      "questions": [
+        {
+          "prompt": "R 2 kΩ และ C 100 µF มี τ กี่ ms",
+          "answer": 200.0,
+          "unit": "ms",
+          "tolerance": 2.0,
+          "explanation": "2000×0.0001=0.2 s",
+          "type": "number"
+        },
+        {
+          "prompt": "แรงดันคร่อม C อุดมคติเปลี่ยนฉับพลันได้ไหมเมื่อกระแสจำกัด",
+          "options": [
+            "ได้",
+            "ไม่ได้",
+            "ได้เฉพาะ DC"
+          ],
+          "answer": 1,
+          "explanation": "ต้องใช้กระแสไม่จำกัดเพื่อเปลี่ยนทันที",
+          "type": "choice"
+        }
+      ]
+    },
+    {
+      "id": "L12",
+      "level": 2,
+      "title": "AC RMS Impedance และ RLC",
+      "theory": "สัญญาณไซน์มี Vrms=Vpeak/√2, ZR=R, ZL=jωL และ ZC=1/(jωC) โดย ω=2πf วงจร LC อุดมคติมี f0=1/(2π√LC) อิมพีแดนซ์รวมขึ้นกับ topology",
+      "example": "ไซน์ 10 Vpeak มี RMS 7.07 V; L 10 mH และ C 1 µF มี f0≈1592 Hz",
+      "tools": "Falstad / LTspice",
+      "links": [
+        {
+          "name": "Falstad",
+          "url": "https://www.falstad.com/circuit/"
+        },
+        {
+          "name": "LTspice",
+          "url": "https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html"
+        }
+      ],
+      "lab": [
+        "จำลองแหล่งไซน์ 1 Vpeak ที่ 100 Hz กับ R และ C",
+        "ปรับความถี่เป็น 1 kHz และสังเกตเฟส",
+        "จำลอง RLC และเปรียบเทียบความถี่เรโซแนนซ์กับสูตร"
+      ],
+      "questions": [
+        {
+          "prompt": "ไซน์ 10 Vpeak มี RMS กี่ V",
+          "answer": 7.071,
+          "unit": "V",
+          "tolerance": 0.07071,
+          "explanation": "10/√2≈7.071",
+          "type": "number"
+        },
+        {
+          "prompt": "เมื่อความถี่เพิ่ม XL ของ L เป็นอย่างไร",
+          "options": [
+            "ลด",
+            "เพิ่ม",
+            "คงที่"
+          ],
+          "answer": 1,
+          "explanation": "XL=2πfL",
+          "type": "choice"
+        }
+      ]
+    },
+    {
+      "id": "L13",
+      "level": 3,
+      "title": "Diode และ Rectifier",
+      "theory": "ไดโอดนำกระแสได้ดีในทิศ forward เมื่อ bias เหมาะสม แรงดันตกไม่ใช่ค่าคงที่เสมอ Rectifier แปลง AC ให้เป็นกระแสทิศเดียว Filter capacitor ลด ripple โดยต้องคำนึงถึงโหลดและพิกัด",
+      "example": "ครึ่งคลื่นจากไซน์ 5 Vpeak ผ่านไดโอดแบบประมาณ 0.7 V ให้ยอดราว 4.3 V",
+      "tools": "Falstad / LTspice",
+      "links": [
+        {
+          "name": "Falstad",
+          "url": "https://www.falstad.com/circuit/"
+        },
+        {
+          "name": "LTspice",
+          "url": "https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html"
+        }
+      ],
+      "lab": [
+        "สร้าง half-wave rectifier ด้วยแหล่งไซน์จำลอง 5 Vpeak",
+        "เปรียบเทียบ waveform ก่อนและหลัง diode",
+        "เพิ่ม C ขนานโหลดใน simulation และสังเกต ripple"
+      ],
+      "questions": [
+        {
+          "prompt": "ถ้า Vpeak 5 V และ diode drop 0.7 V ยอดเอาต์พุตประมาณกี่ V",
+          "answer": 4.3,
+          "unit": "V",
+          "tolerance": 0.043,
+          "explanation": "5−0.7=4.3",
+          "type": "number"
+        },
+        {
+          "prompt": "Full-wave rectifier ใช้ส่วนใดของคาบ",
+          "options": [
+            "ครึ่งเดียว",
+            "ทั้งสองครึ่ง",
+            "ไม่มีส่วนใด"
+          ],
+          "answer": 1,
+          "explanation": "จัดทิศกระแสให้เหมือนกันทั้งสองครึ่ง",
+          "type": "choice"
+        }
+      ]
+    },
+    {
+      "id": "L14",
+      "level": 3,
+      "title": "BJT และการขยาย",
+      "theory": "BJT มี base collector emitter ใน active region Ic≈βIb แต่ β แปรตามอุปกรณ์และเงื่อนไข ในการเป็นสวิตช์ต้องออกแบบให้ saturation และไม่เกินพิกัด ใช้ base resistor",
+      "example": "ถ้า β=100 และ Ib=20 µA ใน active region Ic≈2 mA",
+      "tools": "Falstad / LTspice",
+      "links": [
+        {
+          "name": "Falstad",
+          "url": "https://www.falstad.com/circuit/"
+        },
+        {
+          "name": "LTspice",
+          "url": "https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html"
+        }
+      ],
+      "lab": [
+        "สร้าง NPN common-emitter ใน simulation พร้อม R base และ collector",
+        "เปลี่ยน base current และดู collector current",
+        "แยกช่วง cutoff active saturation จากกราฟ"
+      ],
+      "questions": [
+        {
+          "prompt": "β=50 และ Ib=40 µA ใน active region ได้ Ic กี่ mA",
+          "answer": 2.0,
+          "unit": "mA",
+          "tolerance": 0.02,
+          "explanation": "50×40 µA=2 mA",
+          "type": "number"
+        },
+        {
+          "prompt": "β ของ BJT จริงเป็นอย่างไร",
+          "options": [
+            "คงที่ทุกสภาวะ",
+            "เปลี่ยนได้ตามสภาวะ",
+            "เท่ากับ 1 เสมอ"
+          ],
+          "answer": 1,
+          "explanation": "ขึ้นกับตัวอุปกรณ์ กระแส และอุณหภูมิ",
+          "type": "choice"
+        }
+      ]
+    },
+    {
+      "id": "L15",
+      "level": 3,
+      "title": "MOSFET และ Load Switching",
+      "theory": "MOSFET ควบคุมช่องนำด้วย Vgs ค่า Vgs(th) บอกจุดเริ่มนำที่กระแสทดสอบเล็ก ไม่รับประกัน Rds(on) ต่ำ เลือก logic-level จาก datasheet ที่แรงดัน gate ใช้งานจริง โหลดเหนี่ยวนำต้องมีทางจัดการพลังงานย้อน",
+      "example": "เมื่อ I=0.2 A และ Rds(on)=0.1 Ω loss≈4 mW",
+      "tools": "LTspice / Falstad",
+      "links": [
+        {
+          "name": "Falstad",
+          "url": "https://www.falstad.com/circuit/"
+        },
+        {
+          "name": "LTspice",
+          "url": "https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html"
+        }
+      ],
+      "lab": [
+        "จำลอง NMOS low-side กับโหลดตัวต้านทาน",
+        "เปลี่ยน gate voltage และสังเกต Vds",
+        "หาค่า Rds(on) ที่ Vgs ระบุใน datasheet ของ MOSFET ตัวอย่าง"
+      ],
+      "questions": [
+        {
+          "prompt": "I=0.5 A และ Rds(on)=0.2 Ω loss กี่ W",
+          "answer": 0.05,
+          "unit": "W",
+          "tolerance": 0.0005,
+          "explanation": "I²R=0.25×0.2",
+          "type": "number"
+        },
+        {
+          "prompt": "ควรใช้ Vgs(th) เป็นหลักฐานว่าเปิดเต็มที่หรือไม่",
+          "options": [
+            "ใช่",
+            "ไม่ใช่",
+            "ใช่เมื่อเป็น DC"
+          ],
+          "answer": 1,
+          "explanation": "ดู Rds(on) ที่ Vgs ที่ระบุ",
+          "type": "choice"
+        }
+      ]
+    },
+    {
+      "id": "L16",
+      "level": 3,
+      "title": "Operational Amplifier",
+      "theory": "Op-amp มี gain open-loop สูง Negative feedback ทำให้วิเคราะห์แบบ virtual short ได้เมื่อยังอยู่ในช่วงเชิงเส้น Inverting gain=−Rf/Rin และ non-inverting gain=1+Rf/Rg ต้องตรวจ rail และ bandwidth",
+      "example": "Rin 10 kΩ Rf 20 kΩ ให้ inverting gain −2",
+      "tools": "Falstad / LTspice",
+      "links": [
+        {
+          "name": "Falstad",
+          "url": "https://www.falstad.com/circuit/"
+        },
+        {
+          "name": "LTspice",
+          "url": "https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html"
+        }
+      ],
+      "lab": [
+        "จำลอง inverting amplifier โดยใช้แหล่งจ่ายใน simulator",
+        "ป้อนสัญญาณเล็กและวัด gain",
+        "เพิ่ม amplitude จน clipping แล้วอธิบายสาเหตุ"
+      ],
+      "questions": [
+        {
+          "prompt": "Non-inverting Rf 20 kΩ และ Rg 10 kΩ gain เท่าไร",
+          "answer": 3.0,
+          "unit": "V/V",
+          "tolerance": 0.03,
+          "explanation": "1+20/10=3",
+          "type": "number"
+        },
+        {
+          "prompt": "virtual short ใช้ได้เมื่อใด",
+          "options": [
+            "op-amp อิ่มตัวเสมอ",
+            "negative feedback และอยู่ช่วงเชิงเส้น",
+            "เมื่อไม่มีไฟเลี้ยง"
+          ],
+          "answer": 1,
+          "explanation": "สมมติฐานใช้เฉพาะช่วงทำงานเหมาะสม",
+          "type": "choice"
+        }
+      ]
+    },
+    {
+      "id": "L17",
+      "level": 3,
+      "title": "Logic Gate และ Boolean",
+      "theory": "บิตมีสองสถานะเชิงตรรกะ AND เป็น 1 เมื่อทุกอินพุตเป็น 1 OR เป็น 1 เมื่ออย่างน้อยหนึ่งอินพุตเป็น 1 XOR เป็น 1 เมื่อสองอินพุตต่างกัน NOT กลับค่า ระดับแรงดันจริงขึ้นกับ logic family",
+      "example": "A=1 B=0 ได้ AND=0 OR=1 XOR=1",
+      "tools": "Falstad / Logisim Evolution",
+      "links": [
+        {
+          "name": "Falstad",
+          "url": "https://www.falstad.com/circuit/"
+        },
+        {
+          "name": "Logisim Evolution",
+          "url": "https://github.com/logisim-evolution/logisim-evolution"
+        }
+      ],
+      "lab": [
+        "สร้าง AND OR XOR และ NOT",
+        "ทดสอบอินพุต 00 01 10 11",
+        "เขียน truth table และสร้าง half adder ด้วย XOR และ AND"
+      ],
+      "questions": [
+        {
+          "prompt": "1 XOR 1 ได้เท่าไร",
+          "answer": 0.0,
+          "unit": "bit",
+          "tolerance": 1e-05,
+          "explanation": "XOR ให้ 1 เมื่ออินพุตต่างกัน",
+          "type": "number"
+        },
+        {
+          "prompt": "carry ของ half adder ใช้ gate ใด",
+          "options": [
+            "OR",
+            "AND",
+            "NOT"
+          ],
+          "answer": 1,
+          "explanation": "carry เป็น 1 เมื่อทั้งคู่เป็น 1",
+          "type": "choice"
+        }
+      ]
+    },
+    {
+      "id": "L18",
+      "level": 3,
+      "title": "Flip-Flop Counter และ Timing",
+      "theory": "D flip-flop เก็บ D เมื่อเกิด clock edge ที่กำหนด ต่างจาก latch ที่ไวต่อระดับสัญญาณ Setup/hold คือช่วงเวลาที่ข้อมูลต้องนิ่งรอบขอบ clock Counter n บิตมีได้สูงสุด 2^n สถานะ",
+      "example": "counter 3 บิตนับ 0 ถึง 7 ก่อนวนกลับ",
+      "tools": "Falstad / Logisim Evolution",
+      "links": [
+        {
+          "name": "Falstad",
+          "url": "https://www.falstad.com/circuit/"
+        },
+        {
+          "name": "Logisim Evolution",
+          "url": "https://github.com/logisim-evolution/logisim-evolution"
+        }
+      ],
+      "lab": [
+        "สร้าง D flip-flop พร้อม clock",
+        "เปลี่ยน D ก่อนและหลังขอบ clock แล้วสังเกต Q",
+        "สร้าง counter 2 บิตและบันทึกลำดับ"
+      ],
+      "questions": [
+        {
+          "prompt": "counter 4 บิตมีสถานะสูงสุดกี่สถานะ",
+          "answer": 16.0,
+          "unit": "state",
+          "tolerance": 0.16,
+          "explanation": "2^4=16",
+          "type": "number"
+        },
+        {
+          "prompt": "setup/hold เกี่ยวข้องกับอะไร",
+          "options": [
+            "ความนิ่งของข้อมูลรอบ clock",
+            "ขนาด PCB",
+            "แรงดันไฟบ้าน"
+          ],
+          "answer": 0,
+          "explanation": "ผิด timing อาจทำให้ผลไม่แน่นอน",
+          "type": "choice"
+        }
+      ]
+    },
+    {
+      "id": "L19",
+      "level": 4,
+      "title": "Microcontroller GPIO และ Blink",
+      "theory": "Microcontroller รวม CPU หน่วยความจำ และ peripheral GPIO ใช้ input/output ตาม configuration ต้องตรวจพิกัดขาและ logic level ESP32 โดยทั่วไปใช้ logic 3.3 V ห้ามสมมติว่ารับ 5 V ได้",
+      "example": "กระพริบ LED ด้วย HIGH/LOW ทุก 500 ms ได้คาบ 1 s",
+      "tools": "Wokwi / Arduino IDE",
+      "links": [
+        {
+          "name": "Wokwi",
+          "url": "https://wokwi.com/"
+        },
+        {
+          "name": "Arduino IDE",
+          "url": "https://www.arduino.cc/en/software"
+        }
+      ],
+      "lab": [
+        "เปิด Arduino Uno template ใน Wokwi",
+        "เขียน Blink LED โดยใช้ LED_BUILTIN",
+        "เปลี่ยน delay และนับคาบ จากนั้นดูไฟล์ตัวอย่างใน labs"
+      ],
+      "questions": [
+        {
+          "prompt": "HIGH 250 ms และ LOW 250 ms มีความถี่กี่ Hz",
+          "answer": 2.0,
+          "unit": "Hz",
+          "tolerance": 0.02,
+          "explanation": "คาบ 0.5 s ดังนั้น f=2 Hz",
+          "type": "number"
+        },
+        {
+          "prompt": "ก่อนต่อ sensor กับ ESP32 ต้องตรวจอะไร",
+          "options": [
+            "ระดับ logic และพิกัดขา",
+            "สีบอร์ด",
+            "ชื่อไฟล์เท่านั้น"
+          ],
+          "answer": 0,
+          "explanation": "ป้องกันความเสียหายจากแรงดันไม่เหมาะสม",
+          "type": "choice"
+        }
+      ]
+    },
+    {
+      "id": "L20",
+      "level": 4,
+      "title": "Digital Input Debounce และ Interrupt",
+      "theory": "สวิตช์กลไกเกิด bounce ทำให้เห็นหลายขอบสัญญาณ Pull-up/down กำหนดสถานะเมื่อไม่กด Debounce ต้องยืนยันความนิ่งตามเวลา Interrupt ควรทำงานสั้นและไม่ block",
+      "example": "ปุ่ม active-low ต่อ pull-up เมื่อกดอ่าน LOW",
+      "tools": "Wokwi",
+      "links": [
+        {
+          "name": "Wokwi",
+          "url": "https://wokwi.com/"
+        }
+      ],
+      "lab": [
+        "จำลองปุ่มกดพร้อม pull-up ใน Wokwi",
+        "เขียนโปรแกรมอ่านค่าปุ่มและนับเฉพาะขอบที่ผ่าน debounce",
+        "เปรียบเทียบผลกับการไม่ debounce"
+      ],
+      "questions": [
+        {
+          "prompt": "ปุ่ม active-low เมื่อกดอ่านค่า logic อะไร (0/1)",
+          "answer": 0.0,
+          "unit": "bit",
+          "tolerance": 1e-05,
+          "explanation": "ปุ่มดึง input ลง LOW",
+          "type": "number"
+        },
+        {
+          "prompt": "debounce มีเป้าหมายอะไร",
+          "options": [
+            "ลดเหตุการณ์ซ้ำจากหน้าสัมผัส",
+            "เพิ่มแรงดัน",
+            "แปลง AC"
+          ],
+          "answer": 0,
+          "explanation": "กรองการเปลี่ยนสถานะชั่วคราว",
+          "type": "choice"
+        }
+      ]
+    },
+    {
+      "id": "L21",
+      "level": 4,
+      "title": "ADC Sensor และ Calibration",
+      "theory": "ADC แปลงแรงดันเป็นรหัสดิจิทัล n บิตมี 2^n ระดับ อัตราส่วนแบบ endpoint สำหรับแบบฝึกหัด code≈V/Vref×(2^n−1) ADC จริงมี quantization error และ nonlinearity ต้องตรวจช่วง input และ calibration",
+      "example": "ADC 10 บิต Vref 5 V ที่ 2.5 V ได้ประมาณ 512",
+      "tools": "Wokwi",
+      "links": [
+        {
+          "name": "Wokwi",
+          "url": "https://wokwi.com/"
+        }
+      ],
+      "lab": [
+        "จำลอง potentiometer ต่อ ADC ตามขอบเขตแรงดันบอร์ด",
+        "อ่านค่าดิบที่ตำแหน่งต่ำ กลาง สูง",
+        "คำนวณแรงดันและบันทึกความคลาดเคลื่อน"
+      ],
+      "questions": [
+        {
+          "prompt": "ADC 12 บิตมีจำนวนระดับกี่ระดับ",
+          "answer": 4096.0,
+          "unit": "level",
+          "tolerance": 40.96,
+          "explanation": "2^12=4096",
+          "type": "number"
+        },
+        {
+          "prompt": "เหตุใดต้อง calibration",
+          "options": [
+            "ลดความคลาดเคลื่อนเชิงระบบ",
+            "เพิ่มจำนวนขา",
+            "ทำให้ไม่มี noise เลย"
+          ],
+          "answer": 0,
+          "explanation": "เปรียบเทียบกับค่าอ้างอิงเพื่อปรับแก้",
+          "type": "choice"
+        }
+      ]
+    },
+    {
+      "id": "L22",
+      "level": 4,
+      "title": "PWM Timer และ Non-blocking Code",
+      "theory": "PWM ควบคุม duty cycle D=Ton/T โดยค่าเฉลี่ยสัญญาณอุดมคติ Vavg=D×Vhigh เมื่อ Vlow=0 Timer ช่วยสร้างคาบและ scheduling ใช้ millis แทน delay เมื่อมีหลายงาน",
+      "example": "PWM 3.3 V duty 25% มีค่าเฉลี่ย 0.825 V",
+      "tools": "Wokwi",
+      "links": [
+        {
+          "name": "Wokwi",
+          "url": "https://wokwi.com/"
+        }
+      ],
+      "lab": [
+        "จำลอง PWM ควบคุมความสว่าง LED",
+        "ลอง duty 25%,50%,75% และบันทึก",
+        "ใช้ millis สร้างงานกระพริบอีกดวงแบบไม่ block"
+      ],
+      "questions": [
+        {
+          "prompt": "PWM คาบ 2 ms เปิด 0.5 ms duty กี่เปอร์เซ็นต์",
+          "answer": 25.0,
+          "unit": "%",
+          "tolerance": 0.25,
+          "explanation": "0.5/2×100",
+          "type": "number"
+        },
+        {
+          "prompt": "PWM มีแรงดันคงที่เท่าค่าเฉลี่ยเสมอหรือไม่",
+          "options": [
+            "ใช่",
+            "ไม่ใช่",
+            "ใช่เมื่อ duty ไม่ถึง 50%"
+          ],
+          "answer": 1,
+          "explanation": "เป็นพัลส์ ค่าเฉลี่ยขึ้นกับการกรองและโหลด",
+          "type": "choice"
+        }
+      ]
+    },
+    {
+      "id": "L23",
+      "level": 4,
+      "title": "UART I2C SPI และ Debug",
+      "theory": "UART asynchronous ต้องตั้ง baud และ frame ตรงกัน I2C ใช้ SDA SCL แบบ open-drain พร้อม pull-up และ address SPI ใช้ clock สายข้อมูลและ chip select ตรวจระดับแรงดันและ timing",
+      "example": "UART 9600 bit/s แบบ 8N1 ใช้ 10 บิตต่อ byte จึงส่งได้สูงสุดประมาณ 960 byte/s",
+      "tools": "Wokwi / logic analyzer",
+      "links": [
+        {
+          "name": "Wokwi",
+          "url": "https://wokwi.com/"
+        }
+      ],
+      "lab": [
+        "จำลอง serial output และ sensor I2C ใน Wokwi",
+        "ตรวจ address และ baud ตามเอกสารอุปกรณ์",
+        "จับหรือวาด timing และอธิบายวิธีแยกความผิดพลาด"
+      ],
+      "questions": [
+        {
+          "prompt": "UART 19200 bit/s แบบ 8N1 ได้สูงสุดกี่ byte/s ไม่คิด overhead อื่น",
+          "answer": 1920.0,
+          "unit": "byte/s",
+          "tolerance": 19.2,
+          "explanation": "19200/10",
+          "type": "number"
+        },
+        {
+          "prompt": "I2C โดยทั่วไปต้องใช้อะไรกับ SDA/SCL",
+          "options": [
+            "pull-up",
+            "สายดินแทน clock",
+            "แหล่ง AC"
+          ],
+          "answer": 0,
+          "explanation": "open-drain ต้องมีทางดึงกลับ HIGH",
+          "type": "choice"
+        }
+      ]
+    },
+    {
+      "id": "L24",
+      "level": 4,
+      "title": "ESP32 MQTT และ IoT Reliability",
+      "theory": "MQTT ใช้ broker และ topic แยก publisher/subscriber QoS 0 ไม่รับประกันการส่ง QoS 1 อาจซ้ำ QoS 2 เป็นกลไก exactly once ระดับ protocol ใช้ TLS authentication และ reconnect พร้อม backoff; เก็บ timestamp และตรวจข้อมูลผิดปกติ",
+      "example": "sensor ส่งทุก 10 s ได้ 360 readings ต่อชั่วโมง หากไม่สูญหาย",
+      "tools": "Wokwi / local MQTT broker",
+      "links": [
+        {
+          "name": "Wokwi",
+          "url": "https://wokwi.com/"
+        }
+      ],
+      "lab": [
+        "สร้างโปรแกรมจำลองค่าจาก sensor และ log JSON",
+        "ใช้ broker ทดสอบที่ควบคุมเองหรือ mock publisher โดยไม่ส่งข้อมูลส่วนตัว",
+        "จำลอง disconnect แล้วอธิบาย retry และ duplicate handling"
+      ],
+      "questions": [
+        {
+          "prompt": "ส่งทุก 15 s ได้กี่ตัวอย่างต่อชั่วโมง",
+          "answer": 240.0,
+          "unit": "sample",
+          "tolerance": 2.4,
+          "explanation": "3600/15=240",
+          "type": "number"
+        },
+        {
+          "prompt": "QoS 1 ต้องเตรียมรับอะไร",
+          "options": [
+            "ข้อความซ้ำ",
+            "ไม่มี topic",
+            "ไม่มี broker"
+          ],
+          "answer": 0,
+          "explanation": "at-least-once อาจส่งซ้ำ",
+          "type": "choice"
+        }
+      ]
+    },
+    {
+      "id": "L25",
+      "level": 5,
+      "title": "Datasheet และ Component Selection",
+      "theory": "อ่าน absolute maximum แยกจาก recommended conditions ตรวจ tolerance temperature derating package pinout และ test conditions ตั้ง design margin ตาม worst case ไม่ใช้ absolute maximum เป็นค่าปกติ",
+      "example": "R 1 kΩ ±5% มีช่วง 950–1050 Ω ที่เงื่อนไขระบุ",
+      "tools": "KiCad / datasheet",
+      "links": [
+        {
+          "name": "KiCad",
+          "url": "https://www.kicad.org/"
+        }
+      ],
+      "lab": [
+        "เลือก datasheet ตัวต้านทาน LED และ MOSFET",
+        "จด recommended/power rating/pinout และข้อจำกัด",
+        "ทำตารางเปรียบเทียบอย่างน้อยสองตัวเลือก"
+      ],
+      "questions": [
+        {
+          "prompt": "R 220 Ω ±5% ค่าสูงสุดกี่ Ω",
+          "answer": 231.0,
+          "unit": "Ω",
+          "tolerance": 2.31,
+          "explanation": "220×1.05=231",
+          "type": "number"
+        },
+        {
+          "prompt": "absolute maximum คืออะไร",
+          "options": [
+            "ขีดจำกัดไม่ใช่ operating target",
+            "ค่าปกติแนะนำ",
+            "ค่ากำลังเฉลี่ยเสมอ"
+          ],
+          "answer": 0,
+          "explanation": "เกินพิกัดอาจเสียหาย",
+          "type": "choice"
+        }
+      ]
+    },
+    {
+      "id": "L26",
+      "level": 5,
+      "title": "SPICE Simulation และ Model Limits",
+      "theory": "SPICE แก้สมการวงจรด้วยโมเดลอุปกรณ์ DC operating point หาสมดุล AC analysis ใช้ small-signal รอบจุดทำงาน transient วิเคราะห์ตามเวลา ผลขึ้นกับโมเดลและเงื่อนไข ไม่รับรองฮาร์ดแวร์จริง",
+      "example": "divider 1 kΩ สองตัวที่ 5 V ได้ 2.5 V ใน DC analysis",
+      "tools": "LTspice / ngspice",
+      "links": [
+        {
+          "name": "LTspice",
+          "url": "https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html"
+        },
+        {
+          "name": "ngspice",
+          "url": "https://ngspice.sourceforge.io/"
+        }
+      ],
+      "lab": [
+        "สร้างหรือเปิดไฟล์ labs/divider.cir",
+        "รัน operating point แล้วตรวจ Vout",
+        "ปรับ R และโหลด เปรียบเทียบกับมือ"
+      ],
+      "questions": [
+        {
+          "prompt": "divider 5 V Rบน 3 kΩ Rล่าง 2 kΩ ไม่มีโหลด ได้ Vout กี่ V",
+          "answer": 2.0,
+          "unit": "V",
+          "tolerance": 0.02,
+          "explanation": "5×2/5=2",
+          "type": "number"
+        },
+        {
+          "prompt": "ถ้าต้องการดู startup ตามเวลา ใช้ analysis ใด",
+          "options": [
+            "DC operating point",
+            "transient",
+            "AC small signal เท่านั้น"
+          ],
+          "answer": 1,
+          "explanation": "transient คำนวณสัญญาณตามเวลา",
+          "type": "choice"
+        }
+      ]
+    },
+    {
+      "id": "L27",
+      "level": 5,
+      "title": "Regulator และ Power Electronics",
+      "theory": "Linear regulator สูญเสียโดยประมาณ (Vin−Vout)I ส่วน buck อุดมคติใน continuous conduction มี Vout≈D Vin ต้องพิจารณา ripple efficiency thermal current limit และ layout ไม่สร้าง converter แรงดันสูงจริงในคอร์ส",
+      "example": "linear 5 V เป็น 3.3 V ที่ 0.1 A สูญเสีย 0.17 W",
+      "tools": "LTspice / Falstad",
+      "links": [
+        {
+          "name": "Falstad",
+          "url": "https://www.falstad.com/circuit/"
+        },
+        {
+          "name": "LTspice",
+          "url": "https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html"
+        }
+      ],
+      "lab": [
+        "จำลอง linear regulator แบบอุดมคติหรือใช้สมการ",
+        "คำนวณ loss ที่โหลดสามค่า",
+        "จำลอง buck เฉพาะในโปรแกรมและเปรียบเทียบ duty กับ Vout"
+      ],
+      "questions": [
+        {
+          "prompt": "linear 5 V เป็น 3.3 V ที่ 0.2 A loss กี่ W",
+          "answer": 0.34,
+          "unit": "W",
+          "tolerance": 0.0034000000000000002,
+          "explanation": "1.7×0.2",
+          "type": "number"
+        },
+        {
+          "prompt": "เหตุใดต้องดู thermal resistance",
+          "options": [
+            "ประเมินอุณหภูมิ junction",
+            "หา IP address",
+            "วัด logic bit"
+          ],
+          "answer": 0,
+          "explanation": "กำลังสูญเสียทำให้อุณหภูมิสูงขึ้น",
+          "type": "choice"
+        }
+      ]
+    },
+    {
+      "id": "L28",
+      "level": 5,
+      "title": "Schematic ERC และ BOM",
+      "theory": "Schematic ต้องมี reference designator net label power และ decoupling ตาม datasheet ERC ตรวจข้อผิดพลาดเชิงกฎการเชื่อมต่อ BOM ระบุ part value footprint quantity และรหัสจัดซื้อ แต่ ERC ไม่รับประกันการทำงาน",
+      "example": "วงจร LED 5 V ต้องมี connector ตัวต้านทาน LED และ GND",
+      "tools": "KiCad",
+      "links": [
+        {
+          "name": "KiCad",
+          "url": "https://www.kicad.org/"
+        }
+      ],
+      "lab": [
+        "สร้างโปรเจกต์ KiCad และวาดวงจร LED แรงดันต่ำ",
+        "กำหนด reference และ footprint แล้วรัน ERC",
+        "สร้าง BOM พร้อม tolerance และพิกัด"
+      ],
+      "questions": [
+        {
+          "prompt": "LED 3 ดวงใช้ R แยกดวงละ 1 ตัว ต้องใช้ R กี่ตัว",
+          "answer": 3.0,
+          "unit": "ตัว",
+          "tolerance": 0.03,
+          "explanation": "แยกตัวจำกัดกระแสแต่ละแขนง",
+          "type": "number"
+        },
+        {
+          "prompt": "ERC ผ่านหมายถึงอะไร",
+          "options": [
+            "วงจรทำงานแน่นอน",
+            "ไม่พบปัญหาตามกฎที่ตั้ง",
+            "ผลิตได้โดยไม่ตรวจเพิ่ม"
+          ],
+          "answer": 1,
+          "explanation": "ยังต้องตรวจวงจรและทดสอบ",
+          "type": "choice"
+        }
+      ]
+    },
+    {
+      "id": "L29",
+      "level": 5,
+      "title": "PCB Layout DRC และ Return Path",
+      "theory": "PCB layout ต้องคำนึงถึงเส้นทางกระแสกลับ loop area decoupling trace current และ thermal DRC ตรวจ clearance/width และกฎที่กำหนด Gerber ใช้ผลิต ต้องตรวจ footprint และไฟล์ output ก่อนส่ง",
+      "example": "ลดพื้นที่ลูปสัญญาณเร็วโดยวาง decoupling ใกล้ขาไฟและ return path ต่อเนื่อง",
+      "tools": "KiCad",
+      "links": [
+        {
+          "name": "KiCad",
+          "url": "https://www.kicad.org/"
+        }
+      ],
+      "lab": [
+        "แปลง schematic LED เป็น PCB",
+        "จัดวาง connector LED R แล้ว route และรัน DRC",
+        "เปิด Gerber viewer ตรวจชั้นและ drill โดยไม่สั่งผลิตจนตรวจครบ"
+      ],
+      "questions": [
+        {
+          "prompt": "PCB มี LED 2 ดวงและแต่ละดวงมี R 1 ตัว รวมชิ้นส่วนนี้กี่ชิ้น",
+          "answer": 4.0,
+          "unit": "ชิ้น",
+          "tolerance": 0.04,
+          "explanation": "2+2=4",
+          "type": "number"
+        },
+        {
+          "prompt": "return path ที่ต่อเนื่องช่วยอะไร",
+          "options": [
+            "ลด loop area และการรบกวน",
+            "เพิ่ม baud เสมอ",
+            "ไม่เกี่ยวกับ EMI"
+          ],
+          "answer": 0,
+          "explanation": "กระแสต้องมีเส้นทางกลับ",
+          "type": "choice"
+        }
+      ]
+    },
+    {
+      "id": "L30",
+      "level": 5,
+      "title": "Noise EMC และ Hardware Debug",
+      "theory": "แยก conducted กับ radiated noise ใช้ grounding/return path decoupling filtering และ layout ตามกลไก Coupling การ debug ให้กำหนด expected waveform แล้ววัดเป็นลำดับ ห้ามใช้ oscilloscope ground กับไฟบ้านหรือจุดไม่ทราบ reference",
+      "example": "RC low-pass มี fc=1/(2πRC) และลดสัญญาณความถี่สูง",
+      "tools": "LTspice / Falstad",
+      "links": [
+        {
+          "name": "Falstad",
+          "url": "https://www.falstad.com/circuit/"
+        },
+        {
+          "name": "LTspice",
+          "url": "https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html"
+        }
+      ],
+      "lab": [
+        "จำลอง RC low-pass 1 kΩ กับ 100 nF",
+        "ทำ AC sweep และดูจุด −3 dB",
+        "บันทึกสมมติฐาน noise และแผนตรวจแบบเปลี่ยนทีละปัจจัย"
+      ],
+      "questions": [
+        {
+          "prompt": "R 1 kΩ และ C 100 nF มี fc ประมาณกี่ Hz",
+          "answer": 1591.55,
+          "unit": "Hz",
+          "tolerance": 15.9155,
+          "explanation": "1/(2π×1000×0.0000001)≈1591.55",
+          "type": "number"
+        },
+        {
+          "prompt": "แนวทาง debug ที่ดีคืออะไร",
+          "options": [
+            "เปลี่ยนหลายอย่างพร้อมกัน",
+            "วัดเทียบ expected และเปลี่ยนทีละปัจจัย",
+            "เพิ่มไฟเลี้ยงทันที"
+          ],
+          "answer": 1,
+          "explanation": "ช่วยแยก root cause",
+          "type": "choice"
+        }
+      ]
+    },
+    {
+      "id": "L31",
+      "level": 6,
+      "title": "Single Phase Three Phase และ Power Factor",
+      "theory": "กำลังจริงไซน์เฟสเดียว P=Vrms Irms cosφ ระบบสามเฟสสมดุล P=√3 Vline Iline cosφ กำลังปรากฏ S และ reactive Q แตกต่างจาก P สำหรับโหลดไม่เชิงเส้น PF ไม่เท่ากับ cosφ เสมอ ศึกษาจากตัวเลขและ simulation เท่านั้น",
+      "example": "สามเฟสสมดุล 400 V 10 A PF 0.8 ให้ P≈5.54 kW",
+      "tools": "Calculator / simulator (ไม่ต่อไฟจริง)",
+      "links": [],
+      "lab": [
+        "วาด phasor สามเฟสห่างกัน 120°",
+        "คำนวณ P ที่ PF 1 และ 0.8",
+        "เปรียบเทียบกระแสที่กำลังคงที่เมื่อ PF ลด"
+      ],
+      "questions": [
+        {
+          "prompt": "เฟสเดียว 230 V 5 A PF 0.8 มีกำลังจริงกี่ W",
+          "answer": 920.0,
+          "unit": "W",
+          "tolerance": 9.200000000000001,
+          "explanation": "230×5×0.8=920",
+          "type": "number"
+        },
+        {
+          "prompt": "สูตรสามเฟส √3 Vline Iline PF ใช้ตรง ๆ เมื่อใด",
+          "options": [
+            "ระบบสมดุล",
+            "ทุกโหลดไม่สมดุล",
+            "ทุกระบบ DC"
+          ],
+          "answer": 0,
+          "explanation": "สูตรนี้ใช้สำหรับระบบสมดุล",
+          "type": "choice"
+        }
+      ]
+    },
+    {
+      "id": "L32",
+      "level": 6,
+      "title": "Transformer และระบบจ่ายไฟ",
+      "theory": "หม้อแปลงอุดมคติ Vp/Vs=Np/Ns และกระแสมีอัตราส่วนกลับ กำลังจริงมี loss จากทองแดงและแกน ใช้ AC เพื่อให้ฟลักซ์เปลี่ยน พิจารณา isolation rating และ protection ในงานจริง",
+      "example": "turns ratio 10:1 ที่ 10 V AC จำลองได้ 1 V AC",
+      "tools": "Falstad (simulation only)",
+      "links": [
+        {
+          "name": "Falstad",
+          "url": "https://www.falstad.com/circuit/"
+        }
+      ],
+      "lab": [
+        "จำลอง transformer อุดมคติด้วยแรงดันไซน์ต่ำ",
+        "ปรับ turns ratio และวัด secondary",
+        "เพิ่มโหลดแล้วเปรียบเทียบกระแสทั้งสองด้าน"
+      ],
+      "questions": [
+        {
+          "prompt": "Vp 12 V และ Np/Ns=3 ได้ Vs กี่ V",
+          "answer": 4.0,
+          "unit": "V",
+          "tolerance": 0.04,
+          "explanation": "12/3=4",
+          "type": "number"
+        },
+        {
+          "prompt": "หม้อแปลงอุดมคติเปลี่ยน DC คงที่ต่อเนื่องได้หรือไม่",
+          "options": [
+            "ได้",
+            "ไม่ได้",
+            "ได้เมื่อไม่มีโหลด"
+          ],
+          "answer": 1,
+          "explanation": "ต้องมีฟลักซ์เปลี่ยนแปลง",
+          "type": "choice"
+        }
+      ]
+    },
+    {
+      "id": "L33",
+      "level": 6,
+      "title": "Protection Earthing และ Electrical Safety",
+      "theory": "Fuse และ breaker ป้องกัน overcurrent ตามพิกัดและ trip curve RCD ตรวจความไม่สมดุลกระแส ไม่แทน overcurrent protection ทุกกรณี Protective earth ลดความเสี่ยงแรงดันสัมผัส การเลือกอุปกรณ์และการทำงานจริงต้องใช้มาตรฐานท้องถิ่นและผู้มีคุณสมบัติ",
+      "example": "ในแบบจำลอง L 5 A และ N 4.97 A มี residual 30 mA แต่การตัดจริงขึ้นกับชนิดและเงื่อนไข",
+      "tools": "Paper case study (simulation only)",
+      "links": [],
+      "lab": [
+        "วาด block diagram แหล่งจ่าย overcurrent protection โหลด และ PE เชิงแนวคิด",
+        "คำนวณ residual current จากข้อมูลจำลอง",
+        "เขียน hazard register และสิ่งที่ต้องให้ช่างผู้มีคุณสมบัติตรวจ"
+      ],
+      "questions": [
+        {
+          "prompt": "กระแสไป 2 A กลับ 1.98 A residual กี่ mA",
+          "answer": 20.0,
+          "unit": "mA",
+          "tolerance": 0.2,
+          "explanation": "0.02 A=20 mA",
+          "type": "number"
+        },
+        {
+          "prompt": "RCD อย่างเดียวแทน breaker ป้องกัน overload ได้เสมอหรือไม่",
+          "options": [
+            "ได้",
+            "ไม่ได้",
+            "ได้ถ้าใช้ AC"
+          ],
+          "answer": 1,
+          "explanation": "หน้าที่แตกต่างกัน ยกเว้นอุปกรณ์รวมตามพิกัด",
+          "type": "choice"
+        }
+      ]
+    },
+    {
+      "id": "L34",
+      "level": 6,
+      "title": "Motor VFD และ Control Concepts",
+      "theory": "ความเร็ว synchronous ของมอเตอร์ AC Ns=120f/p หน่วย rpm induction motor มี slip ใน motor mode VFD เปลี่ยนความถี่และแรงดันตามวิธีควบคุม ต้องคำนึงถึง torque thermal และ interlock ไม่ทดลองกับ drive ไฟบ้านจริง",
+      "example": "50 Hz มอเตอร์ 4 poles มี synchronous speed 1500 rpm",
+      "tools": "Spreadsheet / simulation only",
+      "links": [],
+      "lab": [
+        "คำนวณ Ns ที่ 25 50 และ 60 Hz สำหรับ 4 poles",
+        "คำนวณ slip จากความเร็วจำลอง 1450 rpm ที่ 50 Hz",
+        "วาด block diagram VFD motor feedback และอธิบายข้อจำกัด"
+      ],
+      "questions": [
+        {
+          "prompt": "60 Hz มอเตอร์ 4 poles มี Ns กี่ rpm",
+          "answer": 1800.0,
+          "unit": "rpm",
+          "tolerance": 18.0,
+          "explanation": "120×60/4",
+          "type": "number"
+        },
+        {
+          "prompt": "induction motor ใน motor mode ปกติ rotor speed เป็นอย่างไรเทียบ Ns",
+          "options": [
+            "ต่ำกว่า",
+            "สูงกว่าเสมอ",
+            "เท่ากันทุกโหลด"
+          ],
+          "answer": 0,
+          "explanation": "ต้องมี slip เพื่อสร้างแรงบิด",
+          "type": "choice"
+        }
+      ]
+    },
+    {
+      "id": "L35",
+      "level": 6,
+      "title": "PLC Ladder Logic และ Interlock",
+      "theory": "PLC สแกน input ประมวลผล logic แล้วอัปเดต output ตามสถาปัตยกรรม โปรแกรม start/stop แบบ seal-in เก็บสถานะ แต่ safety functions ต้องใช้ระบบที่เหมาะกับมาตรฐาน ไม่ใช้ PLC ทั่วไปแทน safety circuit",
+      "example": "Run_next=StopOK AND (Start OR Run_old) เป็นตัวอย่างเชิงตรรกะ ไม่ใช่วงจร safety",
+      "tools": "OpenPLC / Python mock",
+      "links": [
+        {
+          "name": "OpenPLC",
+          "url": "https://openplcproject.com/"
+        },
+        {
+          "name": "Python",
+          "url": "https://www.python.org/"
+        }
+      ],
+      "lab": [
+        "สร้าง ladder แบบจำลอง start/stop โดยไม่มีมอเตอร์จริง",
+        "ทดสอบ start stop และ restart หลังไฟดับด้วยสถานะสมมติ",
+        "เพิ่ม fault interlock และเขียน truth table"
+      ],
+      "questions": [
+        {
+          "prompt": "StopOK=0 Start=1 Run_old=1 ได้ Run_next เท่าไร",
+          "answer": 0.0,
+          "unit": "bit",
+          "tolerance": 1e-05,
+          "explanation": "AND กับ 0 ได้ 0",
+          "type": "number"
+        },
+        {
+          "prompt": "PLC ทั่วไปรับรอง emergency stop ได้เองหรือไม่",
+          "options": [
+            "ได้เสมอ",
+            "ไม่ได้ ต้องประเมินระบบ safety โดยเฉพาะ",
+            "ได้ถ้าโปรแกรมสั้น"
+          ],
+          "answer": 1,
+          "explanation": "functional safety ต้องมีการออกแบบและรับรองเหมาะสม",
+          "type": "choice"
+        }
+      ]
+    },
+    {
+      "id": "L36",
+      "level": 6,
+      "title": "SCADA PID และ Industrial Communication",
+      "theory": "SCADA ใช้แสดงสถานะ alarm trend และ supervisory control PID มี P ตาม error, I ตามผลสะสม, D ตามอัตราเปลี่ยน พิจารณา saturation anti-windup และ sensor delay แยก network และสิทธิ์การสั่งงาน",
+      "example": "P-only Kp=2 error=3 ได้ output=6 ก่อนจำกัดค่า",
+      "tools": "Python / simulation only",
+      "links": [
+        {
+          "name": "Python",
+          "url": "https://www.python.org/"
+        }
+      ],
+      "lab": [
+        "ใช้ labs/control.py จำลองระบบอันดับหนึ่ง",
+        "ปรับ Kp และ Ki แล้วดู overshoot และ settling",
+        "กำหนด alarm และบันทึกเหตุการณ์จากข้อมูลจำลอง"
+      ],
+      "questions": [
+        {
+          "prompt": "P-only Kp=4 error=2 output เท่าไร (ก่อนจำกัด)",
+          "answer": 8.0,
+          "unit": "unit",
+          "tolerance": 0.08,
+          "explanation": "4×2=8",
+          "type": "number"
+        },
+        {
+          "prompt": "integral windup เกิดได้จากอะไร",
+          "options": [
+            "output saturation ขณะที่ error สะสม",
+            "ไม่มี clock",
+            "สีสายผิด"
+          ],
+          "answer": 0,
+          "explanation": "integrator อาจสะสมต่อเมื่อ actuator อิ่มตัว",
+          "type": "choice"
+        }
+      ]
+    },
+    {
+      "id": "L37",
+      "level": 7,
+      "title": "Project 1: Low-voltage LED Controller",
+      "theory": "ออกแบบจาก requirement ไป schematic การคำนวณ BOM simulation และ test cases ใช้ PWM กับ LED แรงดันต่ำ กระแสไม่เกินพิกัด และตรวจ power budget",
+      "example": "5 V LED Vf 2 V กระแสเป้าหมาย 8 mA ให้ R≈375 Ω เลือกค่ามาตรฐานที่ไม่เกินกระแสเป้าหมาย",
+      "tools": "Falstad / Wokwi / KiCad",
+      "links": [
+        {
+          "name": "Falstad",
+          "url": "https://www.falstad.com/circuit/"
+        },
+        {
+          "name": "Wokwi",
+          "url": "https://wokwi.com/"
+        },
+        {
+          "name": "KiCad",
+          "url": "https://www.kicad.org/"
+        }
+      ],
+      "lab": [
+        "เขียน requirement และคำนวณ R สำหรับสองระดับความสว่าง",
+        "จำลอง PWM และสร้าง schematic พร้อม BOM",
+        "บันทึกผลทดสอบ normal off และ fault แบบจำลอง"
+      ],
+      "questions": [
+        {
+          "prompt": "เลือก R 390 Ω ที่ 5 V Vf 2 V ได้ประมาณกี่ mA",
+          "answer": 7.692,
+          "unit": "mA",
+          "tolerance": 0.07692,
+          "explanation": "3/390×1000≈7.692",
+          "type": "number"
+        },
+        {
+          "prompt": "หลักฐานทดสอบที่ควรเก็บคืออะไร",
+          "options": [
+            "expected actual pass",
+            "fail",
+            "ภาพสวยอย่างเดียว",
+            "ชื่อโปรเจกต์"
+          ],
+          "answer": 0,
+          "explanation": "ผลเทียบข้อกำหนดตรวจสอบย้อนหลังได้",
+          "type": "choice"
+        }
+      ]
+    },
+    {
+      "id": "L38",
+      "level": 7,
+      "title": "Project 2: IoT Sensor Dashboard",
+      "theory": "ระบบ sensor ต้องระบุ sampling unit calibration transport storage dashboard และ failure handling ใช้ข้อมูลจำลองก่อนเชื่อมอุปกรณ์จริง ตรวจข้อมูลหลุดช่วงและ timestamp",
+      "example": "เก็บทุก 5 s เป็นเวลา 10 min ได้ 120 ตัวอย่างหากไม่ขาด",
+      "tools": "Wokwi / Python / MQTT mock",
+      "links": [
+        {
+          "name": "Wokwi",
+          "url": "https://wokwi.com/"
+        },
+        {
+          "name": "Python",
+          "url": "https://www.python.org/"
+        }
+      ],
+      "lab": [
+        "จำลอง sensor และส่งข้อมูล JSON หรือใช้ labs/sensor_mock.py",
+        "เก็บ CSV ตรวจค่าที่ไม่สมเหตุสมผลและ timestamp",
+        "สร้างรายงานสรุป min max average และกรณี disconnect"
+      ],
+      "questions": [
+        {
+          "prompt": "เก็บทุก 10 s เป็นเวลา 30 min ได้กี่ตัวอย่าง",
+          "answer": 180.0,
+          "unit": "sample",
+          "tolerance": 1.8,
+          "explanation": "1800/10=180",
+          "type": "number"
+        },
+        {
+          "prompt": "เมื่อ sensor ขาดการเชื่อมต่อ ควรทำอะไร",
+          "options": [
+            "แสดงข้อมูลเก่าเป็นค่าปัจจุบัน",
+            "แสดง stale หรือ offline พร้อม timestamp",
+            "เติมค่าจริงจากการเดา"
+          ],
+          "answer": 1,
+          "explanation": "ไม่ทำให้ผู้ใช้เข้าใจผิด",
+          "type": "choice"
+        }
+      ]
+    },
+    {
+      "id": "L39",
+      "level": 7,
+      "title": "Project 3: PCB Design Review",
+      "theory": "Design review ต้อง trace requirement ถึง schematic layout และ verification ตรวจ pinout ERC DRC power integrity และ manufacturing constraints ใช้ checklist และ peer review ไม่ถือว่าการผ่าน DRC เท่ากับทำงานจริง",
+      "example": "ทำ PCB LED indicator 5 V พร้อม test points และ connector ที่ระบุขั้วชัดเจน",
+      "tools": "KiCad",
+      "links": [
+        {
+          "name": "KiCad",
+          "url": "https://www.kicad.org/"
+        }
+      ],
+      "lab": [
+        "ทำ PCB จาก Project 1 และใส่ test point",
+        "ตรวจ BOM footprint และ ERC/DRC พร้อมบันทึกข้อยกเว้น",
+        "export Gerber และทำ release checklist โดยยังไม่ต้องผลิต"
+      ],
+      "questions": [
+        {
+          "prompt": "ถ้ามี LED 3 ดวง กินกระแส 8 mA ต่อดวง รวมกี่ mA เมื่อเปิดพร้อมกัน",
+          "answer": 24.0,
+          "unit": "mA",
+          "tolerance": 0.24,
+          "explanation": "3×8=24",
+          "type": "number"
+        },
+        {
+          "prompt": "ก่อนผลิตควรตรวจอะไร",
+          "options": [
+            "Gerber footprint BOM และ design review",
+            "เพียงชื่อไฟล์",
+            "แค่สี PCB"
+          ],
+          "answer": 0,
+          "explanation": "ลดความผิดพลาดการผลิต",
+          "type": "choice"
+        }
+      ]
+    },
+    {
+      "id": "L40",
+      "level": 7,
+      "title": "Project 4: Industrial Process Digital Twin",
+      "theory": "Digital twin แบบง่ายจำลอง sensor actuator และ process state สร้าง state machine กับ interlock และ alarm กำหนด safe state ในแบบจำลอง ระบบจริงต้องผ่าน hazard analysis และ safety validation แยกต่างหาก",
+      "example": "ถังจำลองมี inflow 2 L/min และ outflow 1 L/min ปริมาตรเพิ่ม 1 L/min",
+      "tools": "Python / OpenPLC simulation",
+      "links": [
+        {
+          "name": "OpenPLC",
+          "url": "https://openplcproject.com/"
+        },
+        {
+          "name": "Python",
+          "url": "https://www.python.org/"
+        }
+      ],
+      "lab": [
+        "สร้าง state machine IDLE FILL HOLD FAULT ในเอกสารหรือโค้ด",
+        "ทดสอบ normal high-level sensor fault และ restart",
+        "ทำ trace table และอธิบาย safe state ของแบบจำลอง"
+      ],
+      "questions": [
+        {
+          "prompt": "inflow 3 L/min outflow 1 L/min เป็นเวลา 4 min ปริมาตรเพิ่มกี่ L",
+          "answer": 8.0,
+          "unit": "L",
+          "tolerance": 0.08,
+          "explanation": "(3−1)×4=8",
+          "type": "number"
+        },
+        {
+          "prompt": "เมื่อ sensor fault ควรทำอย่างไรในแบบจำลอง",
+          "options": [
+            "ละเลย",
+            "เข้าสู่สถานะผิดปกติที่กำหนดและแจ้ง alarm",
+            "ค้างค่าปลอดภัยโดยไม่บันทึก"
+          ],
+          "answer": 1,
+          "explanation": "ออกแบบ response ชัดเจนและทดสอบ",
+          "type": "choice"
+        }
+      ]
+    },
+    {
+      "id": "L41",
+      "level": 7,
+      "title": "Project 5: Root Cause Analysis และ FMEA",
+      "theory": "FMEA ระบุ failure mode effect cause detection และ mitigation วิธี RPN แบบสาธิตคือ severity×occurrence×detection แต่คะแนนไม่แทนการประเมินความเสี่ยงจริง ใช้ evidence แยกอาการจาก root cause",
+      "example": "คะแนน S=5 O=3 D=2 ให้ RPN=30 ตาม rubric ที่กำหนด",
+      "tools": "Spreadsheet / simulator",
+      "links": [],
+      "lab": [
+        "สร้าง FMEA อย่างน้อยห้า failure modes ของ Project 2",
+        "ฉีด fault จำลองหนึ่งกรณีและเก็บ log",
+        "ทำ root cause report ระบุหลักฐาน การแก้ และ regression test"
+      ],
+      "questions": [
+        {
+          "prompt": "S=8 O=2 D=3 RPN เท่าไร",
+          "answer": 48.0,
+          "unit": "score",
+          "tolerance": 0.48,
+          "explanation": "8×2×3=48",
+          "type": "number"
+        },
+        {
+          "prompt": "root cause ที่ดีควรอ้างอิงอะไร",
+          "options": [
+            "หลักฐานทดสอบและการทำซ้ำ",
+            "การเดาเพียงอย่างเดียว",
+            "คะแนน RPN เท่านั้น"
+          ],
+          "answer": 0,
+          "explanation": "หลักฐานช่วยยืนยันเหตุและผล",
+          "type": "choice"
+        }
+      ]
+    },
+    {
+      "id": "L42",
+      "level": 7,
+      "title": "Final Capstone: Engineering Portfolio",
+      "theory": "รวม requirement architecture schematic firmware simulation test evidence risk register BOM และเอกสาร release ให้ผู้อื่นทำซ้ำได้ ระดับ expert ต้องมีประสบการณ์จริงและ review จากผู้ชำนาญ คอร์สนี้เป็นเส้นทางฝึก ไม่ใช่ใบอนุญาต",
+      "example": "สร้าง IoT monitor แบบแรงดันต่ำพร้อม simulated alarm และ test plan ที่ trace ถึง requirement",
+      "tools": "Git / KiCad / Wokwi / Python",
+      "links": [
+        {
+          "name": "Wokwi",
+          "url": "https://wokwi.com/"
+        },
+        {
+          "name": "KiCad",
+          "url": "https://www.kicad.org/"
+        },
+        {
+          "name": "Python",
+          "url": "https://www.python.org/"
+        },
+        {
+          "name": "Git",
+          "url": "https://git-scm.com/"
+        }
+      ],
+      "lab": [
+        "เลือกโปรเจกต์แรงดันต่ำและเขียน requirement พร้อม acceptance criteria",
+        "สร้าง repository เก็บ schematic code simulation และผลทดสอบ",
+        "ทำ review รายงานข้อจำกัด residual risks และแผนปรับปรุง"
+      ],
+      "questions": [
+        {
+          "prompt": "ทดสอบ 20 กรณี ผ่าน 18 กรณี pass rate กี่เปอร์เซ็นต์",
+          "answer": 90.0,
+          "unit": "%",
+          "tolerance": 0.9,
+          "explanation": "18/20×100=90",
+          "type": "number"
+        },
+        {
+          "prompt": "ผ่าน quiz และ lab แบบรายงานตนเองแล้วหมายถึงอะไร",
+          "options": [
+            "มีใบอนุญาตวิศวกร",
+            "ผ่านเงื่อนไขการเรียนในแอปเท่านั้น",
+            "ทำงานแรงดันสูงได้ทันที"
+          ],
+          "answer": 1,
+          "explanation": "ความเชี่ยวชาญจริงต้องฝึกและประเมินเพิ่มเติม",
+          "type": "choice"
+        }
+      ]
+    }
+  ]
+}
