@@ -1,0 +1,42 @@
+Circuit continuity|Use a simulated battery, switch and lamp. Follow the complete return path.|Switch breaks the only path~Open circuit|Current flows through lamp and returns~Closed circuit|A near-zero resistance path bypasses the load across the source~Short circuit
+Ohm’s law|In a simulated 12 V circuit, divide voltage by resistance to find amperes.|Resistance 12 ohms~1|6 ohms~2|3 ohms~4
+Energy use|Multiply constant power in watts by time in hours to get watt-hours. Use a 5 W model.|One hour~5|Three hours~15|Half an hour~2.5
+Meter readings|Match the simulated display unit to its quantity.|V~Voltage|A~Current|Ω~Resistance
+LED current limiting|A model LED drops 2 V. Subtract that from the supply and divide by 0.01 A to find series ohms.|3 V supply~100|5 V supply~300|9 V supply~700
+Schematic notation|Read component reference letters in a sample diagram.|R1~Resistor|C2~Capacitor|D3~Diode
+Voltage divider|For two equal resistors without load, the midpoint is half the input relative to ground. Answer in volts.|Input 10 V~5|Input 6 V~3|Input 3 V~1.5
+Current balance|At a node 10 mA enters and two currents leave. Subtract the known outgoing branch to find the other in mA.|Known branch 2 mA~8|Known branch 6 mA~4|Known branch 9 mA~1
+Loop voltage|A simulated loop has a 9 V rise and two drops. Find the second drop in volts.|First drop 3 V~6|First drop 5 V~4|First drop 8 V~1
+Equivalent sources|Norton current equals Thevenin voltage divided by equivalent resistance. Use 6 V and answer in amperes.|2 ohms~3|3 ohms~2|6 ohms~1
+RC timing|Multiply resistance in kilohms by capacitance in microfarads for the time constant in milliseconds. Use 2 kilohms.|1 microfarad~2|5 microfarads~10|10 microfarads~20
+Sine wave RMS|Divide peak voltage by √2 and round to two decimal places.|Peak 1 V~0.71|Peak 2 V~1.41|Peak 10 V~7.07
+Rectification|Track which portions of a sine wave appear as positive output in ideal models.|Only positive half cycles pass~Half-wave rectifier|Both halves appear positive~Full-wave rectifier|Reduce ripple by storing charge~Filter capacitor
+BJT operating regions|Compare an idealized NPN switch with a linear amplifier.|Negligible collector current with no drive~Cutoff|Linear amplification~Forward active|Fully driven closed-switch model~Saturation
+MOSFET gate voltage|Subtract source potential from gate potential to find VGS in volts. Gate is at 5 V.|Source 0 V~5|Source 2 V~3|Source 5 V~0
+Non-inverting gain|Ideal gain is 1 + Rf/Rg. Let Rg equal 2 kilohms.|Rf 2 kilohms~2|Rf 4 kilohms~3|Rf 10 kilohms~6
+Boolean gates|Compare two-input gates by the combinations producing a high output.|Only 11~AND|01, 10 and 11~OR|Only 01 and 10~XOR
+Counter states|An unsigned n-bit counter has 2 raised to n distinct states including zero.|Two bits~4|Three bits~8|Four bits~16
+Blink timing|A simulated output stays high and low for equal intervals. Add both intervals for one period in milliseconds.|Each interval 100 ms~200|Each 250 ms~500|Each 500 ms~1000
+Button events|Trace one simulated press from noisy signal to stable event.|Rapid unintended transitions~Contact bounce|Filter brief transitions~Debouncing|Notify CPU on a selected edge~Interrupt
+ADC resolution|An ideal n-bit unsigned converter has codes from zero to 2ⁿ − 1. Find the maximum code.|8 bits~255|10 bits~1023|12 bits~4095
+PWM duty cycle|Divide high time by the 20 ms period and multiply by 100. Enter percent as a number.|High for 5 ms~25|High for 10 ms~50|High for 15 ms~75
+Serial interfaces|Read the labels on a simulated logic trace.|Asynchronous TX and RX~UART|SDA and SCL~I2C|MOSI, MISO, SCLK and chip select~SPI
+MQTT delivery|Compare protocol delivery guarantees for one message exchange.|At most once~QoS 0|At least once~QoS 1|Exactly once~QoS 2
+Datasheet limits|Identify what a specification column promises under stated conditions.|Lower guaranteed bound~Minimum|Representative value~Typical|Upper guaranteed bound~Maximum
+SPICE analysis|Choose the simulation by the independent variable.|Steady DC bias point~Operating point|Behavior over time~Transient|Small-signal frequency sweep~AC analysis
+Conversion efficiency|Output divided by input gives efficiency. Input is 10 W. Enter a percentage number.|Output 5 W~50|Output 8 W~80|Output 9 W~90
+Schematic review|Choose the design record that answers the question.|Which pins connect~Netlist|Which parts to order~BOM|Which electrical rules conflict~ERC report
+PCB review|Classify layout findings by what is constrained.|Gap between copper features~Clearance|Copper conductor breadth~Trace width|Route back to source~Return path
+Noise coupling|Identify how a disturbance reaches another circuit in a simulation.|Electric field between conductors~Capacitive|Changing magnetic flux through a loop~Inductive|Voltage drop along shared ground~Common impedance
+Power factor|Divide real watts by apparent volt-amperes. Use 100 VA in each example.|100 W~1|80 W~0.8|50 W~0.5
+Transformer ratios|Ideal secondary voltage equals primary voltage times secondary turns divided by primary turns. Use 10 V and 100 primary turns.|50 secondary turns~5|100 turns~10|200 turns~20
+Fault classification|Classify fictional simulation events by their current path.|Excess current through normal load path~Overload|Unintended low-resistance connection between supply terminals~Short circuit|Unintended path to earth~Ground fault
+Motor speed|For a four-pole model, synchronous speed in rpm equals 30 times frequency in hertz.|25 Hz~750|50 Hz~1500|60 Hz~1800
+PLC interlocks|The simulator allows a request only if both permission flags are true. Diagnose the first missing condition in order A then B.|A false, B true~Blocked by A|A true, B false~Blocked by B|Both true~Permitted
+PID terms|Relate each term to a different view of the control error.|Current error~Proportional|Accumulated error~Integral|Rate of error change~Derivative
+LED dimmer project|A virtual dimmer has a 1000-count period. Multiply the requested duty fraction by 1000 for high counts.|10 percent~100|35 percent~350|90 percent~900
+Sensor dashboard|A sample is stale after 60 seconds. Check presence before age.|No sample received~Missing|Last sample 20 seconds ago~Fresh|Last sample 75 seconds ago~Stale
+Board sign-off|Route a simulated review finding to the right design check.|Unconnected required input~Schematic ERC|Copper spacing violation~Layout DRC|Unavailable part number~BOM review
+Tank simulation|A virtual tank starts at 20 L. Add inflow and subtract outflow for one minute. Inflow is 5 L/min.|Outflow 2 L/min~23|Outflow 5 L/min~20|Outflow 9 L/min~16
+Failure analysis|Trace a fictional sensor failure from origin to consequence.|Broken virtual wire~Cause|Sensor signal absent~Failure mode|Dashboard loses visibility~Effect
+Design evidence|Link each engineering claim to an acceptance test.|Output must settle within 2 s~Requirement|Apply simulated input step~Test procedure|Measured settling time 1.6 s~Result

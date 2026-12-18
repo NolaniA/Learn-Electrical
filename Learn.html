@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electrical Engineering • Fieldnotes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#183b35;font:16px/1.55 system-ui,sans-serif;--ink:#143f36;--lime:#d8f89f;--border:#d9e1da}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;border-radius:11px;padding:12px 19px;background:#e9efe9;font-weight:650}button:disabled{cursor:default;opacity:.55}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d18836;outline-offset:3px}
+aside{position:fixed;inset:0 auto 0 0;width:310px;background:var(--ink);color:white;display:flex;flex-direction:column;padding:28px 17px 12px}
+.brand{font:italic 29px Georgia;display:flex;gap:10px;align-items:center}.brand b{background:var(--lime);width:30px;height:26px;clip-path:polygon(0 0,45% 17%,45% 100%,0 82%,0 0,55% 17%,100% 0,100% 82%,55% 100%,55% 17%)}aside header{padding:0 10px}aside h2{font-size:20px;margin:30px 0 8px}progress{width:100%;height:7px;accent-color:var(--lime);display:block;margin:12px 0}progress::-webkit-progress-bar{background:#42675d;border-radius:6px}progress::-webkit-progress-value{background:var(--lime);border-radius:6px}
+aside p{color:#cae2d9;font-size:13px;margin:0 0 22px}nav{overflow:auto;scrollbar-width:thin;scrollbar-color:#598075 transparent}nav button{display:flex;gap:10px;text-align:left;align-items:baseline;width:100%;font-size:14px;padding:12px 9px;background:none;font-weight:500}nav span{font:13px monospace;color:#c2d9cd}nav i{margin-left:auto;font-style:normal;color:var(--lime)}nav button[aria-current]{background:#305d50;color:var(--lime)}nav button:enabled:hover{background:#406e5e}
+main{margin-left:310px;padding:30px 5vw 70px}article{max-width:825px;margin:auto}.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.meta{color:#526b63;font-size:13px}.eyebrow{font:700 12px/1.5 monospace;letter-spacing:1.4px;text-transform:uppercase;color:#427161}
+h1{font:clamp(35px,4.3vw,58px)/1.07 Georgia;letter-spacing:-1px;margin:25px 0 20px}.guide{background:#e4eddb;border-radius:17px;padding:21px 25px;position:relative;overflow:hidden}.guide p{margin:7px 0 0;font-size:18px;max-width:94%}.guide:after{content:"";position:absolute;width:110px;height:160px;background:repeating-radial-gradient(ellipse,transparent 0 6px,#84ab8150 7px 8px);right:-63px;top:-65px;transform:rotate(32deg)}
+.steps{display:flex;gap:8px;margin:24px 0 12px}.steps div{flex:1;border-top:4px solid #d8dfd8;padding-top:7px;font-size:13px;color:#62726e}.steps .current,.steps .done{color:var(--ink);border-color:#25745d;font-weight:700}
+section{border:1px solid var(--border);border-radius:20px;padding:clamp(18px,3vw,34px);background:white;box-shadow:0 8px 22px #29453506}h2{line-height:1.3}section h2{margin:6px 0 19px;font-size:clamp(21px,2vw,27px);overflow-wrap:anywhere}label{display:flex;gap:14px;align-items:center;border:1px solid #ccd8cf;border-radius:12px;padding:13px;margin:9px 0;cursor:pointer;overflow-wrap:anywhere}label:hover{background:#f6faef}label:has(:checked){background:#eff9de;border-color:#40744b;box-shadow:inset 0 0 0 1px #40744b}input[type=radio]{accent-color:var(--ink);width:18px;height:18px;flex:none}input[type=text]{padding:14px;border:1px solid #90ad9d;border-radius:10px;width:100%}.primary{background:var(--ink);color:white}.primary:enabled:hover{background:#246656}.actions{margin-top:20px}.quiet{background:transparent;text-decoration:underline;padding:6px 0;font-size:14px}.note{padding:15px;background:#e9f6e4;border-radius:10px;margin-top:15px;overflow-wrap:anywhere}.error{color:#8e3c18;background:#fff0e3}details{margin-top:20px}summary{cursor:pointer}#menu{display:none}#feedback:empty{display:none}#sound{margin-top:10px}#save{font-size:13px;color:#526b63}#review p{overflow-wrap:anywhere}
+@media(max-width:850px){aside{position:static;width:100%;padding:17px 12px}aside h2{margin:12px 0 0;font-size:17px}aside p{margin:0}#menu{display:block;background:#305d50;font-size:14px;padding:8px 12px}nav{display:none;max-height:42vh;margin-top:16px}nav.open{display:block}main{margin:0;padding:22px 4vw}h1{margin:18px 0}.guide{padding:17px}.guide p{font-size:16px}.steps{margin-top:18px}.brand{font-size:24px}}
+</style>
+</head>
+<body>
+<aside><header><div class="line"><div class="brand"><b></b>Fieldnotes</div><button id="menu" aria-expanded="false" aria-controls="list">Chapters ☰</button></div>
+<h2>Electrical Engineering</h2><progress aria-label="Course progress"></progress><p id="progress"></p></header><nav id="list" aria-label="Chapters"></nav></aside>
+<main><article>
+<div class="line"><span class="eyebrow" id="number"></span><span id="save"></span></div>
+<h1 tabindex="-1"></h1>
+<div class="guide"><div class="eyebrow">How to approach it</div><p id="lesson"></p></div>
+<div class="steps"></div>
+<section><div class="eyebrow" id="task"></div><h2 id="question"></h2>
+<form><div id="answers" role="group" aria-labelledby="question"></div>
+<div id="feedback" aria-live="polite"></div>
+<div class="line actions"><button type="button" class="quiet" id="hint">Show a hint</button><button class="primary" id="check">Check answer →</button></div></form>
+<div id="review"></div></section>
+<p class="meta">Complete each step in order. You can revisit any finished chapter from the chapter list.</p>
+</article></main>
+<script type="application/json" id="course">{
+ "key": "Electrical",
+ "lang": "",
+ "chapters": [
+  {
+   "title": "Circuit continuity",
+   "lesson": "Use a simulated battery, switch and lamp. Follow the complete return path.",
+   "steps": [
+    [
+     "Switch breaks the only path",
+     "Open circuit"
+    ],
+    [
+     "Current flows through lamp and returns",
+     "Closed circuit"
+    ],
+    [
+     "A near-zero resistance path bypasses the load across the source",
+     "Short circuit"
+    ]
+   ]
+  },
+  {
+   "title": "Ohm’s law",
+   "lesson": "In a simulated 12 V circuit, divide voltage by resistance to find amperes.",
+   "steps": [
+    [
+     "Resistance 12 ohms",
+     "1"
+    ],
+    [
+     "6 ohms",
+     "2"
+    ],
+    [
+     "3 ohms",
+     "4"
+    ]
+   ],
+   "example": "With 4 ohms, I = V/R = 12/4 = 3 A."
+  },
+  {
+   "title": "Energy use",
+   "lesson": "Multiply constant power in watts by time in hours to get watt-hours. Use a 5 W model.",
+   "steps": [
+    [
+     "One hour",
+     "5"
+    ],
+    [
+     "Three hours",
+     "15"
+    ],
+    [
+     "Half an hour",
+     "2.5"
+    ]
+   ],
+   "example": "Two hours at 5 W consumes 5 × 2 = 10 Wh."
+  },
+  {
+   "title": "Meter readings",
+   "lesson": "Match the simulated display unit to its quantity.",
+   "steps": [
+    [
+     "V",
+     "Voltage"
+    ],
+    [
+     "A",
+     "Current"
+    ],
+    [
+     "Ω",
+     "Resistance"
+    ]
+   ]
+  },
+  {
+   "title": "LED current limiting",
+   "lesson": "A model LED drops 2 V. Subtract that from the supply and divide by 0.01 A to find series ohms.",
+   "steps": [
+    [
+     "3 V supply",
+     "100"
+    ],
+    [
+     "5 V supply",
+     "300"
+    ],
+    [
+     "9 V supply",
+     "700"
+    ]
+   ],
+   "example": "With 4 V, the resistor drops 4 − 2 = 2 V. R = 2 / 0.01 = 200 ohms."
+  },
+  {
+   "title": "Schematic notation",
+   "lesson": "Read component reference letters in a sample diagram.",
+   "steps": [
+    [
+     "R1",
+     "Resistor"
+    ],
+    [
+     "C2",
+     "Capacitor"
+    ],
+    [
+     "D3",
+     "Diode"
+    ]
+   ]
+  },
+  {
+   "title": "Voltage divider",
+   "lesson": "For two equal resistors without load, the midpoint is half the input relative to ground. Answer in volts.",
+   "steps": [
+    [
+     "Input 10 V",
+     "5"
+    ],
+    [
+     "Input 6 V",
+     "3"
+    ],
+    [
+     "Input 3 V",
+     "1.5"
+    ]
+   ],
+   "example": "For 8 V, equal resistors split the voltage into two 4 V drops."
+  },
+  {
+   "title": "Current balance",
+   "lesson": "At a node 10 mA enters and two currents leave. Subtract the known outgoing branch to find the other in mA.",
+   "steps": [
+    [
+     "Known branch 2 mA",
+     "8"
+    ],
+    [
+     "Known branch 6 mA",
+     "4"
+    ],
+    [
+     "Known branch 9 mA",
+     "1"
+    ]
+   ],
+   "example": "If 3 mA leaves one branch, 10 − 3 = 7 mA must leave the other."
+  },
+  {
+   "title": "Loop voltage",
+   "lesson": "A simulated loop has a 9 V rise and two drops. Find the second drop in volts.",
+   "steps": [
+    [
+     "First drop 3 V",
+     "6"
+    ],
+    [
+     "First drop 5 V",
+     "4"
+    ],
+    [
+     "First drop 8 V",
+     "1"
+    ]
+   ],
+   "example": "If the first drop is 2 V, solve 9 − 2 − x = 0 to get 7 V."
+  },
+  {
+   "title": "Equivalent sources",
+   "lesson": "Norton current equals Thevenin voltage divided by equivalent resistance. Use 6 V and answer in amperes.",
+   "steps": [
+    [
+     "2 ohms",
+     "3"
+    ],
+    [
+     "3 ohms",
+     "2"
+    ],
+    [
+     "6 ohms",
+     "1"
+    ]
+   ],
+   "example": "With 12 ohms, 6 V ÷ 12 ohms = 0.5 A."
+  },
+  {
+   "title": "RC timing",
+   "lesson": "Multiply resistance in kilohms by capacitance in microfarads for the time constant in milliseconds. Use 2 kilohms.",
+   "steps": [
+    [
+     "1 microfarad",
+     "2"
+    ],
+    [
+     "5 microfarads",
+     "10"
+    ],
+    [
+     "10 microfarads",
+     "20"
+    ]
+   ],
+   "example": "With 3 microfarads, 2 × 3 = 6 milliseconds."
+  },
+  {
+   "title": "Sine wave RMS",
+   "lesson": "Divide peak voltage by √2 and round to two decimal places.",
+   "steps": [
+    [
+     "Peak 1 V",
+     "0.71"
+    ],
+    [
+     "Peak 2 V",
+     "1.41"
+    ],
+    [
+     "Peak 10 V",
+     "7.07"
+    ]
+   ],
+   "example": "For 4 V peak, 4 ÷ 1.41421356 ≈ 2.83 V RMS."
+  },
+  {
+   "title": "Rectification",
+   "lesson": "Track which portions of a sine wave appear as positive output in ideal models.",
+   "steps": [
+    [
+     "Only positive half cycles pass",
+     "Half-wave rectifier"
+    ],
+    [
+     "Both halves appear positive",
+     "Full-wave rectifier"
+    ],
+    [
+     "Reduce ripple by storing charge",
+     "Filter capacitor"
+    ]
+   ]
+  },
+  {
+   "title": "BJT operating regions",
+   "lesson": "Compare an idealized NPN switch with a linear amplifier.",
+   "steps": [
+    [
+     "Negligible collector current with no drive",
+     "Cutoff"
+    ],
+    [
+     "Linear amplification",
+     "Forward active"
+    ],
+    [
+     "Fully driven closed-switch model",
+     "Saturation"
+    ]
+   ]
+  },
+  {
+   "title": "MOSFET gate voltage",
+   "lesson": "Subtract source potential from gate potential to find VGS in volts. Gate is at 5 V.",
+   "steps": [
+    [
+     "Source 0 V",
+     "5"
+    ],
+    [
+     "Source 2 V",
+     "3"
+    ],
+    [
+     "Source 5 V",
+     "0"
+    ]
+   ],
+   "example": "With a source at 1 V, VGS = 5 − 1 = 4 V."
+  },
+  {
+   "title": "Non-inverting gain",
+   "lesson": "Ideal gain is 1 + Rf/Rg. Let Rg equal 2 kilohms.",
+   "steps": [
+    [
+     "Rf 2 kilohms",
+     "2"
+    ],
+    [
+     "Rf 4 kilohms",
+     "3"
+    ],
+    [
+     "Rf 10 kilohms",
+     "6"
+    ]
+   ],
+   "example": "For Rf of 6 kilohms, gain = 1 + 6/2 = 4."
+  },
+  {
+   "title": "Boolean gates",
+   "lesson": "Compare two-input gates by the combinations producing a high output.",
+   "steps": [
+    [
+     "Only 11",
+     "AND"
+    ],
+    [
+     "01, 10 and 11",
+     "OR"
+    ],
+    [
+     "Only 01 and 10",
+     "XOR"
+    ]
+   ]
+  },
+  {
+   "title": "Counter states",
+   "lesson": "An unsigned n-bit counter has 2 raised to n distinct states including zero.",
+   "steps": [
+    [
+     "Two bits",
+     "4"
+    ],
+    [
+     "Three bits",
+     "8"
+    ],
+    [
+     "Four bits",
+     "16"
+    ]
+   ],
+   "example": "One bit has 2¹ = 2 states. Each additional bit doubles the count."
+  },
+  {
+   "title": "Blink timing",
+   "lesson": "A simulated output stays high and low for equal intervals. Add both intervals for one period in milliseconds.",
+   "steps": [
+    [
+     "Each interval 100 ms",
+     "200"
+    ],
+    [
+     "Each 250 ms",
+     "500"
+    ],
+    [
+     "Each 500 ms",
+     "1000"
+    ]
+   ],
+   "example": "A 40 ms high and 40 ms low interval gives 40 + 40 = 80 ms."
+  },
+  {
+   "title": "Button events",
+   "lesson": "Trace one simulated press from noisy signal to stable event.",
+   "steps": [
+    [
+     "Rapid unintended transitions",
+     "Contact bounce"
+    ],
+    [
+     "Filter brief transitions",
+     "Debouncing"
+    ],
+    [
+     "Notify CPU on a selected edge",
+     "Interrupt"
+    ]
+   ]
+  },
+  {
+   "title": "ADC resolution",
+   "lesson": "An ideal n-bit unsigned converter has codes from zero to 2ⁿ − 1. Find the maximum code.",
+   "steps": [
+    [
+     "8 bits",
+     "255"
+    ],
+    [
+     "10 bits",
+     "1023"
+    ],
+    [
+     "12 bits",
+     "4095"
+    ]
+   ],
+   "example": "Three bits give eight possible codes. Counting from zero gives a maximum of 7."
+  },
+  {
+   "title": "PWM duty cycle",
+   "lesson": "Divide high time by the 20 ms period and multiply by 100. Enter percent as a number.",
+   "steps": [
+    [
+     "High for 5 ms",
+     "25"
+    ],
+    [
+     "High for 10 ms",
+     "50"
+    ],
+    [
+     "High for 15 ms",
+     "75"
+    ]
+   ],
+   "example": "High for 4 ms gives 4 ÷ 20 × 100 = 20 percent."
+  },
+  {
+   "title": "Serial interfaces",
+   "lesson": "Read the labels on a simulated logic trace.",
+   "steps": [
+    [
+     "Asynchronous TX and RX",
+     "UART"
+    ],
+    [
+     "SDA and SCL",
+     "I2C"
+    ],
+    [
+     "MOSI, MISO, SCLK and chip select",
+     "SPI"
+    ]
+   ]
+  },
+  {
+   "title": "MQTT delivery",
+   "lesson": "Compare protocol delivery guarantees for one message exchange.",
+   "steps": [
+    [
+     "At most once",
+     "QoS 0"
+    ],
+    [
+     "At least once",
+     "QoS 1"
+    ],
+    [
+     "Exactly once",
+     "QoS 2"
+    ]
+   ]
+  },
+  {
+   "title": "Datasheet limits",
+   "lesson": "Identify what a specification column promises under stated conditions.",
+   "steps": [
+    [
+     "Lower guaranteed bound",
+     "Minimum"
+    ],
+    [
+     "Representative value",
+     "Typical"
+    ],
+    [
+     "Upper guaranteed bound",
+     "Maximum"
+    ]
+   ]
+  },
+  {
+   "title": "SPICE analysis",
+   "lesson": "Choose the simulation by the independent variable.",
+   "steps": [
+    [
+     "Steady DC bias point",
+     "Operating point"
+    ],
+    [
+     "Behavior over time",
+     "Transient"
+    ],
+    [
+     "Small-signal frequency sweep",
+     "AC analysis"
+    ]
+   ]
+  },
+  {
+   "title": "Conversion efficiency",
+   "lesson": "Output divided by input gives efficiency. Input is 10 W. Enter a percentage number.",
+   "steps": [
+    [
+     "Output 5 W",
+     "50"
+    ],
+    [
+     "Output 8 W",
+     "80"
+    ],
+    [
+     "Output 9 W",
+     "90"
+    ]
+   ],
+   "example": "Output of 7 W gives 7 ÷ 10 × 100 = 70 percent."
+  },
+  {
+   "title": "Schematic review",
+   "lesson": "Choose the design record that answers the question.",
+   "steps": [
+    [
+     "Which pins connect",
+     "Netlist"
+    ],
+    [
+     "Which parts to order",
+     "BOM"
+    ],
+    [
+     "Which electrical rules conflict",
+     "ERC report"
+    ]
+   ]
+  },
+  {
+   "title": "PCB review",
+   "lesson": "Classify layout findings by what is constrained.",
+   "steps": [
+    [
+     "Gap between copper features",
+     "Clearance"
+    ],
+    [
+     "Copper conductor breadth",
+     "Trace width"
+    ],
+    [
+     "Route back to source",
+     "Return path"
+    ]
+   ]
+  },
+  {
+   "title": "Noise coupling",
+   "lesson": "Identify how a disturbance reaches another circuit in a simulation.",
+   "steps": [
+    [
+     "Electric field between conductors",
+     "Capacitive"
+    ],
+    [
+     "Changing magnetic flux through a loop",
+     "Inductive"
+    ],
+    [
+     "Voltage drop along shared ground",
+     "Common impedance"
+    ]
+   ]
+  },
+  {
+   "title": "Power factor",
+   "lesson": "Divide real watts by apparent volt-amperes. Use 100 VA in each example.",
+   "steps": [
+    [
+     "100 W",
+     "1"
+    ],
+    [
+     "80 W",
+     "0.8"
+    ],
+    [
+     "50 W",
+     "0.5"
+    ]
+   ],
+   "example": "At 60 W, real power divided by apparent power is 60/100 = 0.6."
+  },
+  {
+   "title": "Transformer ratios",
+   "lesson": "Ideal secondary voltage equals primary voltage times secondary turns divided by primary turns. Use 10 V and 100 primary turns.",
+   "steps": [
+    [
+     "50 secondary turns",
+     "5"
+    ],
+    [
+     "100 turns",
+     "10"
+    ],
+    [
+     "200 turns",
+     "20"
+    ]
+   ],
+   "example": "With 30 secondary turns, 10 × 30/100 = 3 V."
+  },
+  {
+   "title": "Fault classification",
+   "lesson": "Classify fictional simulation events by their current path.",
+   "steps": [
+    [
+     "Excess current through normal load path",
+     "Overload"
+    ],
+    [
+     "Unintended low-resistance connection between supply terminals",
+     "Short circuit"
+    ],
+    [
+     "Unintended path to earth",
+     "Ground fault"
+    ]
+   ]
+  },
+  {
+   "title": "Motor speed",
+   "lesson": "For a four-pole model, synchronous speed in rpm equals 30 times frequency in hertz.",
+   "steps": [
+    [
+     "25 Hz",
+     "750"
+    ],
+    [
+     "50 Hz",
+     "1500"
+    ],
+    [
+     "60 Hz",
+     "1800"
+    ]
+   ],
+   "example": "At 40 Hz, 30 × 40 = 1200 rpm."
+  },
+  {
+   "title": "PLC interlocks",
+   "lesson": "The simulator allows a request only if both permission flags are true. Diagnose the first missing condition in order A then B.",
+   "steps": [
+    [
+     "A false, B true",
+     "Blocked by A"
+    ],
+    [
+     "A true, B false",
+     "Blocked by B"
+    ],
+    [
+     "Both true",
+     "Permitted"
+    ]
+   ]
+  },
+  {
+   "title": "PID terms",
+   "lesson": "Relate each term to a different view of the control error.",
+   "steps": [
+    [
+     "Current error",
+     "Proportional"
+    ],
+    [
+     "Accumulated error",
+     "Integral"
+    ],
+    [
+     "Rate of error change",
+     "Derivative"
+    ]
+   ]
+  },
+  {
+   "title": "LED dimmer project",
+   "lesson": "A virtual dimmer has a 1000-count period. Multiply the requested duty fraction by 1000 for high counts.",
+   "steps": [
+    [
+     "10 percent",
+     "100"
+    ],
+    [
+     "35 percent",
+     "350"
+    ],
+    [
+     "90 percent",
+     "900"
+    ]
+   ],
+   "example": "For 45 percent, use 0.45 × 1000 = 450 high counts."
+  },
+  {
+   "title": "Sensor dashboard",
+   "lesson": "A sample is stale after 60 seconds. Check presence before age.",
+   "steps": [
+    [
+     "No sample received",
+     "Missing"
+    ],
+    [
+     "Last sample 20 seconds ago",
+     "Fresh"
+    ],
+    [
+     "Last sample 75 seconds ago",
+     "Stale"
+    ]
+   ]
+  },
+  {
+   "title": "Board sign-off",
+   "lesson": "Route a simulated review finding to the right design check.",
+   "steps": [
+    [
+     "Unconnected required input",
+     "Schematic ERC"
+    ],
+    [
+     "Copper spacing violation",
+     "Layout DRC"
+    ],
+    [
+     "Unavailable part number",
+     "BOM review"
+    ]
+   ]
+  },
+  {
+   "title": "Tank simulation",
+   "lesson": "A virtual tank starts at 20 L. Add inflow and subtract outflow for one minute. Inflow is 5 L/min.",
+   "steps": [
+    [
+     "Outflow 2 L/min",
+     "23"
+    ],
+    [
+     "Outflow 5 L/min",
+     "20"
+    ],
+    [
+     "Outflow 9 L/min",
+     "16"
+    ]
+   ],
+   "example": "If 3 L leaves, the new volume is 20 + 5 − 3 = 22 L."
+  },
+  {
+   "title": "Failure analysis",
+   "lesson": "Trace a fictional sensor failure from origin to consequence.",
+   "steps": [
+    [
+     "Broken virtual wire",
+     "Cause"
+    ],
+    [
+     "Sensor signal absent",
+     "Failure mode"
+    ],
+    [
+     "Dashboard loses visibility",
+     "Effect"
+    ]
+   ]
+  },
+  {
+   "title": "Design evidence",
+   "lesson": "Link each engineering claim to an acceptance test.",
+   "steps": [
+    [
+     "Output must settle within 2 s",
+     "Requirement"
+    ],
+    [
+     "Apply simulated input step",
+     "Test procedure"
+    ],
+    [
+     "Measured settling time 1.6 s",
+     "Result"
+    ]
+   ]
+  }
+ ]
+}</script>
+<script>
+'use strict';
+const $ = selector => document.querySelector(selector);
+const {key,lang,chapters} = JSON.parse($('#course').textContent);
+const storageKey = 'fieldnotes.v1.' + key;
+const total = chapters.length * 3;
+let high = 0, saved = true;
+try {
+  const n = Number(localStorage.getItem(storageKey));
+  if (Number.isInteger(n) && n >= 0 && n <= total) high = n;
+  localStorage.setItem(storageKey,String(high));
+} catch { saved = false; }
+let position = high, passed = false;
+function status(){
+  $('#save').textContent = saved ? 'Progress saved on this device' : 'Storage unavailable · session only';
+  $('progress').max = total;
+  $('progress').value = high;
+  $('#progress').textContent = Math.floor(high/3) + ' of ' + chapters.length + ' chapters complete · ' + Math.floor(high*100/total) + '%';
+}
+function add(parent,tag,text,cls){
+  const node = document.createElement(tag);
+  node.textContent = text;
+  if (cls) node.className = cls;
+  parent.append(node);
+  return node;
+}
+function showMenu(open){
+  $('#list').classList.toggle('open',open);
+  $('#menu').setAttribute('aria-expanded',String(open));
+  if(open) $('nav [aria-current]')?.scrollIntoView({block:'nearest'});
+}
+$('#menu').onclick = () => showMenu(!$('#list').classList.contains('open'));
+function jump(to){
+  if(to > high || to < 0) return;
+  position = to;
+  showMenu(false);
+  render();
+  $('h1').focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+function sidebar(index){
+  status();
+  const list = $('#list');
+  list.replaceChildren();
+  chapters.forEach((c,i)=>{
+    const item = add(list,'button','');
+    add(item,'span',String(i+1).padStart(2,'0'));
+    add(item,'strong',c.title);
+    item.disabled = i*3 > high;
+    if(i === index) item.setAttribute('aria-current','step');
+    if(i*3+3 <= high) add(item,'i','✓');
+    item.onclick = () => jump(i*3+3 <= high ? i*3 : high);
+  });
+  const active = $('nav [aria-current]');
+  if(active) list.scrollTop = Math.max(0, active.offsetTop-list.offsetTop-90);
+}
+function speak(parent,answer){
+  if(!lang || !window.speechSynthesis) return;
+  const phrase = lang==='zh-CN' ? answer.split(' ')[0] : answer;
+  const btn = add(parent,'button','Listen to the answer','quiet');
+  btn.type='button';
+  btn.id='sound';
+  btn.onclick=()=>{
+    speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(phrase);
+    utterance.lang=lang;
+    utterance.rate=.82;
+    utterance.onerror=()=>{btn.textContent='Voice unavailable on this device';};
+    speechSynthesis.speak(utterance);
+  };
+}
+function feedback(message,error=false){
+  const box = $('#feedback');
+  box.replaceChildren();
+  return add(box,'div',message,error?'note error':'note');
+}
+function render(){
+  passed=false;
+  const index=Math.floor(position/3), step=position%3;
+  sidebar(index);
+  for(const id of ['.steps','#answers','#feedback','#review']) $(id).replaceChildren();
+  const form=$('form'), check=$('#check'), hint=$('#hint'), review=$('#review');
+  form.hidden=position===total;
+  $('#number').textContent = position===total ? 'Course complete' : 'Chapter '+String(index+1).padStart(2,'0')+' / '+chapters.length;
+  if(position===total){
+    $('h1').textContent='You finished Electrical Engineering!';
+    $('#lesson').textContent='You completed all '+total+' steps. Choose a chapter to practice again. Your record will stay complete.';
+    $('#task').textContent='Review';
+    $('#question').textContent='Can you explain the final problem without notes?';
+    add(review,'button','Practice the final chapter','primary').onclick=()=>jump(total-3);
+    return;
+  }
+  const chapter=chapters[index], pairs=chapter.steps;
+  const [question,answer]=pairs[step];
+  const numberText = text => text.replace('−','-');
+  const numeric=pairs.every(p=>/^-?\d+(\.\d+)?$/.test(numberText(p[1])));
+  $('h1').textContent=chapter.title;
+  $('#lesson').textContent=chapter.lesson;
+  for(let i=0;i<3;i++) add($('.steps'),'div',i<step?'✓ Passed':'Step '+(i+1),i===step?'current':i<step?'done':'');
+  $('#task').textContent=numeric?'Calculate · enter a number':'Choose one answer';
+  $('#question').textContent=question;
+  const choices=$('#answers');
+  if(numeric){
+    const field=add(choices,'input','');
+    field.type='text'; field.inputMode='decimal'; field.name='answer';
+    field.setAttribute('aria-label','Numeric answer');
+    field.placeholder='Your answer';
+  } else {
+    const order=[0,1,2];
+    for(let i=2;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [order[i],order[j]]=[order[j],order[i]];
+    }
+    for(const i of order){
+      const label=add(choices,'label','');
+      const radio=add(label,'input','');
+      radio.type='radio';radio.name='answer';radio.value=pairs[i][1];
+      add(label,'span',pairs[i][1]);
+    }
+  }
+  if(step){
+    const details=add(review,'details','');
+    add(details,'summary','Review earlier answers');
+    pairs.slice(0,step).forEach(([q,a])=>add(details,'p',q+' → '+a));
+  }
+  hint.hidden=false;
+  hint.textContent=numeric?'Show worked example':'Show a hint';
+  let guided=false;
+  check.textContent='Check answer →';
+  hint.onclick=()=>{
+    if(passed) return;
+    if(!guided){
+      guided=true;
+      hint.textContent='Show solution';
+      if(numeric){
+        feedback(chapter.example || chapter.lesson);
+      } else {
+        const [other,option]=pairs[(step+2)%3];
+        feedback('Rule out “'+option+'”. It fits “'+other+'”. Compare that with the current task.');
+      }
+      return;
+    }
+    const box=feedback('Study this match, then enter it yourself. '+question+' → '+answer);
+    speak(box,answer);
+  };
+  form.onsubmit=event=>{
+    event.preventDefault();
+    if(passed){
+      jump(position+1);
+      return;
+    }
+    const value=String(new FormData(form).get('answer')||'').trim();
+    if(!value){feedback(numeric?'Enter a number first.':'Choose an answer first.',true);return;}
+    const correct=numeric ? /^[-+]?(?:\d+\.?\d*|\.\d+)$/.test(numberText(value)) && Number(numberText(value))===Number(numberText(answer)) : value===answer;
+    if(!correct){
+      const match=pairs.find(p=>p[1]===value);
+      feedback(match ? 'Try again. “'+value+'” matches “'+match[0]+'”. Look for the difference.' : 'Try again. Check the numbers and units. '+chapter.lesson,true);
+      return;
+    }
+    passed=true;
+    choices.querySelectorAll('input').forEach(input=>input.disabled=true);
+    hint.hidden=true;
+    const box=feedback('Correct! '+question+' → '+answer);
+    speak(box,answer);
+    if(position===high){
+      high++;
+      try {localStorage.setItem(storageKey,String(high));} catch {saved=false;}
+    }
+    sidebar(index);
+    $('.steps').children[step].textContent='✓ Passed';
+    check.textContent=position+1===total?'Finish course →':step===2?'Next chapter →':'Next step →';
+    if(step===2 && high>position+1){
+      const resume=add(review,'button','Return to saved progress','quiet');
+      resume.onclick=()=>jump(high);
+    }
+    check.focus({preventScroll:true});
+  };
+}
+render();
+</script></body></html>

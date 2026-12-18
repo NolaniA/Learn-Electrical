@@ -1,5 +1,8 @@
 # Electrical & Electronics Academy — Zero to Hero
 
+> **[Open the English interactive course](Learn.html)**
+> Download the HTML file and open it in your browser. Each of the 42 chapters has three checked steps. Progress stays in this browser when local storage is available. The original course is documented below.
+
 หลักสูตรภาษาไทย 7 ระดับ / 42 บท / 84 คำถาม / 126 ขั้น Lab พร้อมระบบเรียนทีละบทบนเครื่องผู้เรียน (Python standard library + SQLite + HTML/CSS/JavaScript)
 
 ## เริ่มใช้งาน
